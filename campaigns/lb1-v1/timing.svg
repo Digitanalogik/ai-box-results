@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="532" viewBox="0 0 1080 532">
+<title>LB1 client time in seconds, summed over 15 runs per cell</title>
+<desc>Pi leads four conditions. Goose leads two. Smaller numbers are faster.</desc>
+<rect width="1080" height="532" rx="14" fill="#102e36"/>
+<g font-family="system-ui, sans-serif" fill="#ffffff">
+<text x="30" y="46" font-size="26" font-weight="700">Client time by model and effort</text>
+<text x="30" y="75" font-size="17" fill="#c6dcdd">Seconds for 15 tasks per cell. The fastest client in each column is highlighted.</text>
+<text x="30" y="188" font-size="19">Pi</text>
+<text x="30" y="229" font-size="19">Goose</text>
+<text x="30" y="270" font-size="19">OpenCode</text>
+<text x="30" y="311" font-size="19">Qwen Code</text>
+<text x="30" y="352" font-size="19">DeepSeek</text>
+<text x="30" y="393" font-size="19">Hermes</text>
+<text x="30" y="434" font-size="19">Cline</text>
+<text x="30" y="475" font-size="19">Vibe</text>
+<text x="386" y="111" text-anchor="middle" fill="#92ddc9" font-size="20" font-weight="700">Qwen4</text>
+<text x="242" y="141" text-anchor="middle" font-size="17">low</text>
+<rect x="173" y="163" width="138" height="35" rx="5" fill="#92ddc9"/>
+<text x="242" y="188" text-anchor="middle" font-size="19" font-weight="700" fill="#0f3139">70.9</text>
+<rect x="173" y="204" width="138" height="35" rx="5" fill="#203f49"/>
+<text x="242" y="229" text-anchor="middle" font-size="19" font-weight="400" fill="#ffffff">112.2</text>
+<rect x="173" y="245" width="138" height="35" rx="5" fill="#203f49"/>
+<text x="242" y="270" text-anchor="middle" font-size="19" font-weight="400" fill="#ffffff">109.3</text>
+<rect x="173" y="286" width="138" height="35" rx="5" fill="#203f49"/>
+<text x="242" y="311" text-anchor="middle" font-size="19" font-weight="400" fill="#ffffff">201.7</text>
+<rect x="173" y="327" width="138" height="35" rx="5" fill="#203f49"/>
+<text x="242" y="352" text-anchor="middle" font-size="19" font-weight="400" fill="#ffffff">234.1</text>
+<rect x="173" y="368" width="138" height="35" rx="5" fill="#203f49"/>
+<text x="242" y="393" text-anchor="middle" font-size="19" font-weight="400" fill="#ffffff">191.2</text>
+<rect x="173" y="409" width="138" height="35" rx="5" fill="#203f49"/>
+<text x="242" y="434" text-anchor="middle" font-size="19" font-weight="400" fill="#ffffff">247.2</text>
+<rect x="173" y="450" width="138" height="35" rx="5" fill="#203f49"/>
+<text x="242" y="475" text-anchor="middle" font-size="19" font-weight="400" fill="#ffffff">164.7</text>
+<text x="385" y="141" text-anchor="middle" font-size="17">high</text>
+<rect x="316" y="163" width="138" height="35" rx="5" fill="#92ddc9"/>
+<text x="385" y="188" text-anchor="middle" font-size="19" font-weight="700" fill="#0f3139">80.3</text>
+<rect x="316" y="204" width="138" height="35" rx="5" fill="#203f49"/>
+<text x="385" y="229" text-anchor="middle" font-size="19" font-weight="400" fill="#ffffff">122.7</text>
+<rect x="316" y="245" width="138" height="35" rx="5" fill="#203f49"/>
+<text x="385" y="270" text-anchor="middle" font-size="19" font-weight="400" fill="#ffffff">108.1</text>
+<rect x="316" y="286" width="138" height="35" rx="5" fill="#203f49"/>
+<text x="385" y="311" text-anchor="middle" font-size="19" font-weight="400" fill="#ffffff">232.2</text>
+<rect x="316" y="327" width="138" height="35" rx="5" fill="#203f49"/>
+<text x="385" y="352" text-anchor="middle" font-size="19" font-weight="400" fill="#ffffff">138.7</text>
+<rect x="316" y="368" width="138" height="35" rx="5" fill="#203f49"/>
+<text x="385" y="393" text-anchor="middle" font-size="19" font-weight="400" fill="#ffffff">173.1</text>
+<rect x="316" y="409" width="138" height="35" rx="5" fill="#203f49"/>
+<text x="385" y="434" text-anchor="middle" font-size="19" font-weight="400" fill="#ffffff">185.3</text>
+<rect x="316" y="450" width="138" height="35" rx="5" fill="#203f49"/>
+<text x="385" y="475" text-anchor="middle" font-size="19" font-weight="400" fill="#ffffff">197.3</text>
+<text x="528" y="141" text-anchor="middle" font-size="17">xhigh</text>
+<rect x="459" y="163" width="138" height="35" rx="5" fill="#92ddc9"/>
+<text x="528" y="188" text-anchor="middle" font-size="19" font-weight="700" fill="#0f3139">177.1</text>
+<rect x="459" y="204" width="138" height="35" rx="5" fill="#203f49"/>
+<text x="528" y="229" text-anchor="middle" font-size="19" font-weight="400" fill="#ffffff">212.2</text>
+<rect x="459" y="245" width="138" height="35" rx="5" fill="#203f49"/>
+<text x="528" y="270" text-anchor="middle" font-size="19" font-weight="400" fill="#ffffff">267.3</text>
+<rect x="459" y="286" width="138" height="35" rx="5" fill="#203f49"/>
+<text x="528" y="311" text-anchor="middle" font-size="19" font-weight="400" fill="#ffffff">219.4</text>
+<rect x="459" y="327" width="138" height="35" rx="5" fill="#203f49"/>
+<text x="528" y="352" text-anchor="middle" font-size="19" font-weight="400" fill="#ffffff">331.1</text>
+<rect x="459" y="368" width="138" height="35" rx="5" fill="#203f49"/>
+<text x="528" y="393" text-anchor="middle" font-size="19" font-weight="400" fill="#ffffff">275.4</text>
+<rect x="459" y="409" width="138" height="35" rx="5" fill="#203f49"/>
+<text x="528" y="434" text-anchor="middle" font-size="19" font-weight="400" fill="#ffffff">224.6</text>
+<rect x="459" y="450" width="138" height="35" rx="5" fill="#203f49"/>
+<text x="528" y="475" text-anchor="middle" font-size="19" font-weight="400" fill="#ffffff">314.3</text>
+<text x="829" y="111" text-anchor="middle" fill="#92ddc9" font-size="20" font-weight="700">Qwen3.8</text>
+<text x="685" y="141" text-anchor="middle" font-size="17">low</text>
+<rect x="616" y="163" width="138" height="35" rx="5" fill="#203f49"/>
+<text x="685" y="188" text-anchor="middle" font-size="19" font-weight="400" fill="#ffffff">350.8</text>
+<rect x="616" y="204" width="138" height="35" rx="5" fill="#92ddc9"/>
+<text x="685" y="229" text-anchor="middle" font-size="19" font-weight="700" fill="#0f3139">263.5</text>
+<rect x="616" y="245" width="138" height="35" rx="5" fill="#203f49"/>
+<text x="685" y="270" text-anchor="middle" font-size="19" font-weight="400" fill="#ffffff">339.8</text>
+<rect x="616" y="286" width="138" height="35" rx="5" fill="#203f49"/>
+<text x="685" y="311" text-anchor="middle" font-size="19" font-weight="400" fill="#ffffff">369.1</text>
+<rect x="616" y="327" width="138" height="35" rx="5" fill="#203f49"/>
+<text x="685" y="352" text-anchor="middle" font-size="19" font-weight="400" fill="#ffffff">370.9</text>
+<rect x="616" y="368" width="138" height="35" rx="5" fill="#203f49"/>
+<text x="685" y="393" text-anchor="middle" font-size="19" font-weight="400" fill="#ffffff">567.1</text>
+<rect x="616" y="409" width="138" height="35" rx="5" fill="#203f49"/>
+<text x="685" y="434" text-anchor="middle" font-size="19" font-weight="400" fill="#ffffff">448.8</text>
+<rect x="616" y="450" width="138" height="35" rx="5" fill="#203f49"/>
+<text x="685" y="475" text-anchor="middle" font-size="19" font-weight="400" fill="#ffffff">574.6</text>
+<text x="828" y="141" text-anchor="middle" font-size="17">medium</text>
+<rect x="759" y="163" width="138" height="35" rx="5" fill="#92ddc9"/>
+<text x="828" y="188" text-anchor="middle" font-size="19" font-weight="700" fill="#0f3139">239.4</text>
+<rect x="759" y="204" width="138" height="35" rx="5" fill="#203f49"/>
+<text x="828" y="229" text-anchor="middle" font-size="19" font-weight="400" fill="#ffffff">291.7</text>
+<rect x="759" y="245" width="138" height="35" rx="5" fill="#203f49"/>
+<text x="828" y="270" text-anchor="middle" font-size="19" font-weight="400" fill="#ffffff">331.7</text>
+<rect x="759" y="286" width="138" height="35" rx="5" fill="#203f49"/>
+<text x="828" y="311" text-anchor="middle" font-size="19" font-weight="400" fill="#ffffff">281.2</text>
+<rect x="759" y="327" width="138" height="35" rx="5" fill="#203f49"/>
+<text x="828" y="352" text-anchor="middle" font-size="19" font-weight="400" fill="#ffffff">369.5</text>
+<rect x="759" y="368" width="138" height="35" rx="5" fill="#203f49"/>
+<text x="828" y="393" text-anchor="middle" font-size="19" font-weight="400" fill="#ffffff">367.3</text>
+<rect x="759" y="409" width="138" height="35" rx="5" fill="#203f49"/>
+<text x="828" y="434" text-anchor="middle" font-size="19" font-weight="400" fill="#ffffff">363.5</text>
+<rect x="759" y="450" width="138" height="35" rx="5" fill="#203f49"/>
+<text x="828" y="475" text-anchor="middle" font-size="19" font-weight="400" fill="#ffffff">569.8</text>
+<text x="971" y="141" text-anchor="middle" font-size="17">xhigh</text>
+<rect x="902" y="163" width="138" height="35" rx="5" fill="#203f49"/>
+<text x="971" y="188" text-anchor="middle" font-size="19" font-weight="400" fill="#ffffff">378.0</text>
+<rect x="902" y="204" width="138" height="35" rx="5" fill="#92ddc9"/>
+<text x="971" y="229" text-anchor="middle" font-size="19" font-weight="700" fill="#0f3139">253.3</text>
+<rect x="902" y="245" width="138" height="35" rx="5" fill="#203f49"/>
+<text x="971" y="270" text-anchor="middle" font-size="19" font-weight="400" fill="#ffffff">527.7</text>
+<rect x="902" y="286" width="138" height="35" rx="5" fill="#203f49"/>
+<text x="971" y="311" text-anchor="middle" font-size="19" font-weight="400" fill="#ffffff">331.3</text>
+<rect x="902" y="327" width="138" height="35" rx="5" fill="#203f49"/>
+<text x="971" y="352" text-anchor="middle" font-size="19" font-weight="400" fill="#ffffff">366.4</text>
+<rect x="902" y="368" width="138" height="35" rx="5" fill="#203f49"/>
+<text x="971" y="393" text-anchor="middle" font-size="19" font-weight="400" fill="#ffffff">455.4</text>
+<rect x="902" y="409" width="138" height="35" rx="5" fill="#203f49"/>
+<text x="971" y="434" text-anchor="middle" font-size="19" font-weight="400" fill="#ffffff">464.5</text>
+<rect x="902" y="450" width="138" height="35" rx="5" fill="#203f49"/>
+<text x="971" y="475" text-anchor="middle" font-size="19" font-weight="400" fill="#ffffff">521.0</text>
+<text x="30" y="516" font-size="15" fill="#c6dcdd">AI Box   /   LB1 v1   ·   720 runs   ·   Includes holds, excludes model reloads</text>
+</g></svg>

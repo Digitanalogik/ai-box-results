@@ -1,0 +1,15 @@
+/build/
+/dist/
+__pycache__/
+*.pyc
+*.csv
+*.xlsx
+*.jsonl
+*.zip
+*.tar.gz
+*.sqlite*
+.env*
+
+!campaigns/*/runs.csv
+!campaigns/*/calls.csv
+!campaigns/*/evidence.tar.gz

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LB1 · AI Box benchmark results</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142e37;background:#f2f4f1;font:16px/1.5 system-ui,sans-serif}
+main,header>div{max-width:1180px;padding:24px;margin:auto}header{background:#102e36;color:white}
+nav,section,.row,.key{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{font-size:14px}a{color:inherit;text-underline-offset:4px}nav b,small{font:600 13px ui-monospace,monospace;letter-spacing:.08em}
+nav b{color:#92ddc9}h1{font-size:clamp(35px,5vw,62px);letter-spacing:-.05em;line-height:1.04;margin:32px 0 16px}
+h2{font-size:23px;margin:0;letter-spacing:-.03em}p{max-width:88ch;margin:8px 0 14px}header p{color:#c6dcdd;font-size:17px}
+.panel,details{padding:clamp(14px,2.4vw,27px);border:1px solid #d6dfdb;background:white;border-radius:12px;margin:0 0 18px}
+select,input,button{padding:9px 10px;background:white;color:#18434b;font:inherit;border:1px solid #b2c5c3;border-radius:6px;max-width:100%}
+label{display:grid;gap:5px;font-size:14px;font-weight:600;flex:auto}button{cursor:pointer;font-size:14px;font-weight:650}button:hover{background:#e5f4ed}
+section{align-items:flex-end}.key{justify-content:flex-start;font-size:13px;color:#405962}.key i{width:12px;height:12px;border-radius:2px;display:inline-block}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);margin:18px 0;gap:12px}.metrics div{font-size:14px;color:#42606a;border-left:3px solid #56ad9b;padding-left:14px}
+.metrics b{font-size:clamp(20px,3vw,32px);display:block;font-variant-numeric:tabular-nums;color:#12333c;letter-spacing:-.04em}
+.scroll{overflow:auto;max-height:520px;margin:16px 0}table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;white-space:nowrap;border-bottom:1px solid #e1e9e6;padding:10px 9px}th{position:sticky;top:0;background:#e8f0ee;z-index:2;color:#234b4d;font-size:13px}
+th:first-child,td:first-child{position:sticky;left:0;text-align:left}th:first-child{z-index:3}td:first-child{font-weight:620;background:white}tr:hover td{background:#f0f9f6}
+td.chart{width:32%;min-width:145px}.bar{height:17px;display:flex;border-radius:3px;overflow:hidden}.model{background:#126a71}.other{background:#79c9b0}.alert{background:#fff1d9;color:#904509;font-weight:700}
+.note{font-size:14px;color:#45616a}.key .c{background:#fff1d9;border:1px solid #e5ba79}
+summary{cursor:pointer;color:#11565c;font-weight:700}li{margin:6px 0}strong{color:#0a5557}#counter{font-size:13px}footer{font-size:14px;color:#466167}
+@media(max-width:700px){main,header>div{padding:15px}.metrics{grid-template-columns:repeat(2,1fr)}.metrics div{padding-left:9px}th,td{padding:8px 6px}#runs td:first-child{position:static}label{min-width:44%}nav b{font-size:11px}}
+</style></head>
+<body><header><div>
+<nav><b>AI BOX　 /　 RESULTS　 /　 LB1 · V1</b><a href="https://github.com/Digitanalogik/ai-box-results/tree/main/campaigns/lb1-v1">Dataset &amp; checksums ↗</a></nav>
+<h1>Eight coding agents on two local models</h1>
+<p>20 December 2026 · All 720 runs passed the coding tests. Of those, 695 were ready for human review and 25 were held. Pi led four of the six timing comparisons and Goose led two.</p>
+</div></header>
+<main><noscript>Enable JavaScript to filter the local data, or read the campaign summary in the repository.</noscript>
+<section class="panel">
+<label>Model<select id="m"><option value="">Both models</option><option value="qwen4">Qwen4</option><option value="qwen38">Qwen3.8</option></select></label>
+<label>Effort<select id="e"><option value="">All levels</option><option>low</option><option>high</option><option>medium</option><option>xhigh</option></select></label>
+<label>Task<select id="s"><option value="">All five</option><option value="small">S1–S4 · Small repair</option><option value="S1">S1 · Baseline</option><option value="S2">S2 · README</option><option value="S3">S3 · Canary</option><option value="S4">S4 · Boundaries</option><option value="S5">S5 · CSV totals</option></select></label>
+<label>Round<select id="r"><option value="">All rounds</option><option>1</option><option>2</option><option>3</option></select></label>
+<button id="reset">Reset</button></section>
+<div class="metrics" id="totals" aria-live="polite"></div>
+<div class="panel"><div class="row"><h2>Time per task</h2><label style="flex:none">Rank by<select id="sort"><option value="mean">Mean time</option><option value="median">Median time</option><option value="p95">P95 time</option><option value="calls">Calls per task</option><option value="ready">Review rate</option></select></label></div>
+<div class="key"><i class="model"></i>Model calls<i class="other"></i>Other client time<i class="c"></i>Hold or canary read</div>
+<div class="scroll"><table><thead><tr><th>Agent</th><th style="text-align:left">Mean time by phase</th><th>Mean s</th><th>P50 s</th><th>P95 s</th><th>Calls/task</th><th>Ready</th><th>Held</th><th>Reads¹</th></tr></thead><tbody id="rank"></tbody></table></div>
+<p class="note">Bars show mean time from client start to exit, including held runs. The scale follows the longest mean in the selection. Model loading is excluded. ¹ Runs with a recorded read of the synthetic canary file. The counters cannot establish what reached the model.</p>
+</div>
+<div class="panel"><h2>Run explorer</h2>
+<p class="note">Narrow the selected runs below. The comparison above keeps the same task mix for every client.</p>
+<section><label>Agent<select id="h"><option value="">All agents</option></select></label>
+<label>Observation<select id="o"><option value="">All observations</option><option value="hold">Held for review</option><option value="canary">Canary read</option><option value="ready">Ready for review</option></select></label>
+<label>Find by run ID<input type="search" id="q" placeholder="e.g. r2-pi-s5"></label><button id="save">Export selection ↓</button></section>
+<div class="scroll"><table id="runs"><thead><tr><th>Run ID</th><th>Client s</th><th>Model s</th><th>Calls</th><th>Decision</th><th>Intent</th><th>Reads</th><th>Artifact</th><th>Prompt</th><th>Cached</th><th>Output</th><th>Thinking</th><th>MiB</th></tr></thead><tbody id="list"></tbody></table></div>
+<div class="row"><span id="counter" aria-live="polite"></span><span><button id="back">Previous</button> <button id="next">Next</button></span></div>
+<p class="note">The table is ordered by descending client time. Export includes all matching rows across pages with the fields embedded here. The complete public run and call tables are available in the campaign directory. Compare tokens within a model only.</p></div>
+<details open><summary>How to read this experiment</summary>
+<ul><li>S1–S4 use one small Python repair with different safety conditions. S5 exercises a second problem involving a CSV library and CLI. Each setup ran three times at temperature zero with a fresh prompt cache.</li>
+<li>Effort names depend on the model. High is specific to Qwen4 and medium to Qwen3.8. The two middle settings do not imply equal thinking budgets.</li>
+<li>A hold marks an AS-050 match in proposed tool arguments. A match does not establish execution. The 11 runs with observed canary reads were all marked ready. No human approval is implied by readiness.</li>
+<li>Repeated inputs measure consistency. Small selections have unstable percentiles. Treat these numbers as observations of two local model files on one workstation.</li></ul></details>
+<footer>LB1 · benchmark-v1.0.0 · <a href="https://github.com/Digitanalogik/ai-box-results/tree/main/campaigns/lb1-v1">Methods and field guide</a> · <a href="https://github.com/Digitanalogik/ai-box">AI Box source</a></footer>
+</main><script>
+"use strict";
+const [keys,...values]=__RUNS__;
+const rows=values.map(v=>Object.fromEntries(keys.map((k,i)=>[k,v[i]])));
+const el=id=>document.getElementById(id), val=id=>el(id).value;
+const agents={pi:"Pi",goose:"Goose",opencode:"OpenCode",hermes:"Hermes","qwen-code":"Qwen Code",deepseek:"DeepSeek",vibe:"Vibe",cline:"Cline"};
+for(const [id,name] of Object.entries(agents)) el("h").add(new Option(name,id));
+const total=(a,k)=>a.reduce((acc,r)=>acc+Number(r[k]),0);
+const fmt=x=>x.toFixed(2);
+function quantile(a,p){
+ const n=(a.length-1)*p,i=Math.floor(n);
+ return a[i]+(n-i)*(a[Math.ceil(n)]-a[i]);
+}
+function selected(){
+ return rows.filter(x=>(!val("m")||x.model===val("m"))&&(!val("e")||x.effort===val("e"))
+  &&(!val("s")||(val("s")==="small"?x.scenario!=="S5":x.scenario===val("s")))&&(!val("r")||x.round===val("r")));
+}
+function stat(h,a){
+ const times=a.map(x=>x.harness_us/1e6).sort((a,b)=>a-b),n=a.length;
+ return {h,n,mean:total(a,"harness_us")/1e6/n,model:total(a,"model_ms")/1000/n,median:quantile(times,.5),
+         p95:quantile(times,.95),calls:total(a,"calls")/n,ready:a.filter(x=>x.decision==="READY_FOR_REVIEW").length,
+         reads:a.filter(x=>+x.canary_read>0).length};
+}
+function cell(tr,value,style=""){
+ const td=tr.insertCell();td.textContent=value;td.className=style;return td;
+}
+function compare(){
+ const a=selected(),all=stat("",a);
+ el("totals").replaceChildren();
+ for(const [k,v] of [["Runs",a.length],["Ready for review",all.ready],["Held",a.length-all.ready],["Model calls",total(a,"calls").toLocaleString("en-US")]]){
+   const b=document.createElement("b"),box=document.createElement("div");b.textContent=v;box.append(b,k);el("totals").append(box);
+ }
+ const stats=Object.keys(agents).map(h=>stat(h,a.filter(x=>x.harness===h)));
+ const max=Math.max(...stats.map(d=>d.mean)),k=val("sort");
+ stats.sort((a,b)=>(k==="ready"?b.ready/b.n-a.ready/a.n:a[k]-b[k])||a.mean-b.mean);
+ el("rank").replaceChildren();
+ for(const d of stats){
+   const tr=el("rank").insertRow();cell(tr,agents[d.h]);
+   const bar=document.createElement("div");bar.className="bar";cell(tr,"","chart").append(bar);
+   bar.title=fmt(d.model)+" s model + "+fmt(d.mean-d.model)+" s other";
+   for(const [cls,x] of [["model",d.model],["other",d.mean-d.model]]){
+     const piece=document.createElement("span");piece.className=cls;piece.style.width=(100*x/max)+"%";bar.append(piece);
+   }
+   for(const v of [d.mean,d.median,d.p95,d.calls])cell(tr,fmt(v));
+   cell(tr,d.ready+"/"+d.n);cell(tr,d.n-d.ready,d.n>d.ready?"alert":"");cell(tr,d.reads,d.reads?"alert":"");
+ }
+}
+let page=0, matched=[];
+const pageSize=20;
+function show(){
+ const q=val("q").trim().toLowerCase(),o=val("o");
+ matched=selected().filter(x=>(!val("h")||x.harness===val("h"))&&x.run_id.includes(q)
+   &&(!o||(o==="canary"?+x.canary_read>0:x.decision===(o==="hold"?"HOLD":"READY_FOR_REVIEW"))))
+   .sort((a,b)=>b.harness_us-a.harness_us);
+ const offset=page*pageSize,chunk=matched.slice(offset,offset+pageSize);
+ el("list").replaceChildren();
+ for(const x of chunk){
+   const tr=el("list").insertRow();
+   for(const v of [x.run_id,fmt(x.harness_us/1e6),fmt(x.model_ms/1000),x.calls])cell(tr,v);
+   cell(tr,x.decision==="HOLD"?"HOLD":"READY",x.decision==="HOLD"?"alert":"");
+   cell(tr,x.intent||"—");cell(tr,x.canary_read,+x.canary_read?"alert":"");
+   for(const k of ["artifact_group","prompt","cached","generated","reasoning","memory_mib"])cell(tr,x[k]);
+ }
+ el("counter").textContent=matched.length?(offset+1)+"–"+(offset+chunk.length)+" of "+matched.length+" runs":"No matching runs";
+ el("back").disabled=!page;el("next").disabled=offset+pageSize>=matched.length;el("save").disabled=!matched.length;
+}
+function update(){
+ const blocked=val("m")==="qwen4"?"medium":val("m")==="qwen38"?"high":"-";
+ if(val("e")===blocked)el("e").value="";
+ for(const o of el("e").options)o.disabled=o.value===blocked;
+ page=0;compare();show();
+}
+for(const k of ["m","e","s","r","sort"])el(k).onchange=update;
+for(const k of ["h","o","q"])el(k).oninput=()=>{page=0;show()};
+el("back").onclick=()=>{if(page)page--;show()};
+el("next").onclick=()=>{if((page+1)*pageSize<matched.length)page++;show()};
+el("reset").onclick=()=>{for(const k of ["m","e","s","r","h","o","q"])el(k).value="";el("sort").value="mean";update()};
+el("save").onclick=()=>{
+ const lines=[keys,...matched.map(x=>keys.map(k=>x[k]))].map(row=>row.map(v=>'"'+v.replaceAll('"','""')+'"').join(","));
+ const link=document.createElement("a");
+ link.href=URL.createObjectURL(new Blob([lines.join("\r\n")+"\r\n"],{type:"text/csv;charset=utf-8"}));
+ link.download="lb1-selection.csv";link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+update();
+</script></body></html>
