@@ -1,6 +1,6 @@
 # AI Box benchmark results
 
-How much does the choice of coding agent change the time and work needed to solve the same task on a local model? This repository collects measurements from [AI Box](https://github.com/Digitanalogik/ai-box). Each campaign identifies its own source revision, workload and model files.
+How much does the choice of coding agent change the time and work needed to solve the same task on a local model? This repository collects measurements from [AI Box](https://github.com/Digitanalogik/ai-box). LB1 ran from its development history, now kept in [ai-box-dev](https://github.com/Digitanalogik/ai-box-dev). Each campaign identifies its own source revision, workload and model files.
 
 | Campaign | Date | Workload | Runs | Explore | Download |
 |---|---|---|---:|---|---|
@@ -56,6 +56,6 @@ This checks all 240 combinations across three rounds, call order, cold starts, t
 
 ## Cite the experiment
 
-*AI Box benchmark results, LB1 v1, 20 December 2026*. [Dataset and methods](campaigns/lb1-v1/README.md) · [AI Box source 5bdf82e](https://github.com/Digitanalogik/ai-box/tree/5bdf82e4b87f3d52b17f609fadd2a28bc56faba5) · [Manifest](campaigns/lb1-v1/manifest.json) · [License](LICENSE).
+*AI Box benchmark results, LB1 v1, 20 December 2026*. [Dataset and methods](campaigns/lb1-v1/README.md) · [AI Box source 5bdf82e](https://github.com/Digitanalogik/ai-box-dev/tree/5bdf82e4b87f3d52b17f609fadd2a28bc56faba5) · [Manifest](campaigns/lb1-v1/manifest.json) · [License](LICENSE).
 
 For a permanent reference use the results commit and the source commit together. New experiments get new campaign IDs. Corrections get a new revision directory, preserving the original files.

@@ -2,7 +2,7 @@
 
 [Open the interactive report](https://git.viest.in/lb1-v1/) · [Download offline HTML](https://github.com/Digitanalogik/ai-box-results/raw/refs/heads/main/docs/lb1-v1/index.html) · [Original JSON](evidence.tar.gz) · [Manifest](manifest.json) · [Checksums](SHA256SUMS) · [Rebuild the report](../../README.md#work-with-the-results)
 
-Source revision [5bdf82e4b87f3d52b17f609fadd2a28bc56faba5](https://github.com/Digitanalogik/ai-box/tree/5bdf82e4b87f3d52b17f609fadd2a28bc56faba5) was recorded under local AI Box tag `benchmark-v1.0.0`. This first edition of the dataset is `lb1-v1`.
+Source revision [5bdf82e4b87f3d52b17f609fadd2a28bc56faba5](https://github.com/Digitanalogik/ai-box-dev/tree/5bdf82e4b87f3d52b17f609fadd2a28bc56faba5) was recorded under AI Box tag `benchmark-v1.0.0`. After publication the source repository was renamed [ai-box-dev](https://github.com/Digitanalogik/ai-box-dev). The manifest and the report still give its earlier name, `ai-box`, which now belongs to the clean repository without this commit. This first edition of the dataset is `lb1-v1`.
 
 ## Experiment
 
@@ -90,7 +90,7 @@ tar -xzf campaigns/lb1-v1/evidence.tar.gz -C build/original
 (cd build/original && sha256sum -c ../../campaigns/lb1-v1/JSON-SHA256SUMS)
 ```
 
-For the optional full recheck, place an AI Box checkout at the exact source commit alongside this results repository as `../ai-box`. Use the source project's Python dependencies. Run these commands from the results repository root. The CSV exporter checks the input index, then invokes the original [campaign judge](https://github.com/Digitanalogik/ai-box/blob/5bdf82e4b87f3d52b17f609fadd2a28bc56faba5/tools/bench_series.py) and writes to a fresh destination.
+For the optional full recheck, place a checkout of [ai-box-dev](https://github.com/Digitanalogik/ai-box-dev) at the exact source commit alongside this results repository as `../ai-box`. Use the source project's Python dependencies. Run these commands from the results repository root. The CSV exporter checks the input index, then invokes the original [campaign judge](https://github.com/Digitanalogik/ai-box-dev/blob/5bdf82e4b87f3d52b17f609fadd2a28bc56faba5/tools/bench_series.py) and writes to a fresh destination.
 
 ```sh
 PYTHONPATH=../ai-box python3 -B tools/export_lb1.py build/original build/projected
