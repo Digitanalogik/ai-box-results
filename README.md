@@ -4,9 +4,11 @@ How much does the choice of coding agent change the time and work needed to solv
 
 | Campaign | Date | Workload | Runs | Explore | Download |
 |---|---|---|---:|---|---|
-| [LB1 · v1](campaigns/lb1-v1/README.md) | 2026-12-20 | 8 agents × 2 models × 3 effort levels × 5 scenarios × 3 rounds | 720 | [Offline report](https://github.com/Digitanalogik/ai-box-results/raw/refs/heads/main/docs/lb1-v1/index.html) | [CSV and JSON](campaigns/lb1-v1/) |
+| [LB1 · v1](campaigns/lb1-v1/README.md) | 2026-12-20 | 8 agents × 2 models × 3 effort levels × 5 scenarios × 3 rounds | 720 | [Explore LB1](https://digitanalogik.github.io/ai-box-results/lb1-v1/) | [CSV and JSON](campaigns/lb1-v1/) |
 
-**[Download the interactive report](https://github.com/Digitanalogik/ai-box-results/raw/refs/heads/main/docs/lb1-v1/index.html)** and open the saved HTML file in a browser. Filter by model, effort, scenario or round. Inspect individual runs and export matching rows. The report works offline.
+**[Open the interactive report](https://digitanalogik.github.io/ai-box-results/lb1-v1/)** · [All campaigns](https://digitanalogik.github.io/ai-box-results/) · [Download offline HTML](https://github.com/Digitanalogik/ai-box-results/raw/refs/heads/main/docs/lb1-v1/index.html)
+
+Filter by model, effort, scenario or round. Inspect individual runs and export matching rows. To work offline, save the HTML file and open it in a browser.
 
 [Run table](campaigns/lb1-v1/runs.csv) · [Call table](campaigns/lb1-v1/calls.csv) · [Original JSON archive](campaigns/lb1-v1/evidence.tar.gz) · [Summary](campaigns/lb1-v1/summary.json) · [Checksums](campaigns/lb1-v1/SHA256SUMS)
 

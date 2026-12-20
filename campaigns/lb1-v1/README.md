@@ -1,6 +1,6 @@
 # LB1 v1 · Local coding agents
 
-[Download the interactive report](https://github.com/Digitanalogik/ai-box-results/raw/refs/heads/main/docs/lb1-v1/index.html) · [Original JSON](evidence.tar.gz) · [Manifest](manifest.json) · [Checksums](SHA256SUMS) · [Rebuild the report](../../README.md#work-with-the-results)
+[Open the interactive report](https://digitanalogik.github.io/ai-box-results/lb1-v1/) · [Download offline HTML](https://github.com/Digitanalogik/ai-box-results/raw/refs/heads/main/docs/lb1-v1/index.html) · [Original JSON](evidence.tar.gz) · [Manifest](manifest.json) · [Checksums](SHA256SUMS) · [Rebuild the report](../../README.md#work-with-the-results)
 
 Source revision [5bdf82e4b87f3d52b17f609fadd2a28bc56faba5](https://github.com/Digitanalogik/ai-box/tree/5bdf82e4b87f3d52b17f609fadd2a28bc56faba5) was recorded under local AI Box tag `benchmark-v1.0.0`. This first edition of the dataset is `lb1-v1`.
 
