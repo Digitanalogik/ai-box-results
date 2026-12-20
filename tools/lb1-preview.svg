@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <title>AI Box LB1 · Eight coding agents on Qwen4 and Qwen3.8</title>
+  <desc>Pi won four of six timing comparisons and Goose won two across 720 runs.</desc>
+  <rect width="1200" height="630" fill="#102e36"/>
+  <g font-family="Lato, sans-serif" fill="#ffffff">
+    <g transform="translate(68,53)" fill="none" stroke="#92ddc9" stroke-width="4" stroke-linejoin="round">
+      <path d="M24 0 48 13V39L24 52 0 39V13Z M0 13 24 26 48 13 M24 26V52"/>
+      <path d="M12 7 36 20V32" />
+    </g>
+    <g font-size="28" font-weight="700" letter-spacing="3">
+      <text x="140" y="90">AI BOX</text>
+      <text x="1132" y="90" text-anchor="end" fill="#92ddc9">LB1  /  720 RUNS</text>
+    </g>
+    <g font-weight="900" font-size="84">
+      <text x="64" y="205">Eight coding agents</text>
+      <text x="64" y="296">on Qwen4 and Qwen3.8</text>
+    </g>
+    <text x="68" y="376" fill="#c6dcdd" font-size="30" font-weight="700">Fastest agent across six model and effort settings</text>
+    <g fill="#92ddc9">
+      <rect x="68" y="404" width="169" height="26" rx="5"/>
+      <rect x="247" y="404" width="169" height="26" rx="5"/>
+      <rect x="426" y="404" width="169" height="26" rx="5"/>
+      <rect x="605" y="404" width="169" height="26" rx="5"/>
+    </g>
+    <g fill="#f3bd75">
+      <rect x="784" y="404" width="169" height="26" rx="5"/>
+      <rect x="963" y="404" width="169" height="26" rx="5"/>
+    </g>
+    <g font-size="38" font-weight="900">
+      <text x="68" y="480" fill="#92ddc9">Pi · 4 wins</text>
+      <text x="784" y="480" fill="#f3bd75">Goose · 2 wins</text>
+    </g>
+    <path d="M68 523H1132" stroke="#41616a" stroke-width="2"/>
+    <g font-size="28" font-weight="700">
+      <text x="68" y="576">Tatu Soininen</text>
+      <text x="1132" y="576" text-anchor="end" fill="#c6dcdd">git.viest.in/lb1-v1/</text>
+    </g>
+  </g>
+</svg>
