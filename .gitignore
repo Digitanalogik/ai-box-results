@@ -10,6 +10,5 @@ __pycache__/
 *.sqlite*
 .env*
 
-!campaigns/*/runs.csv
-!campaigns/*/calls.csv
+!campaigns/*/*.csv
 !campaigns/*/evidence.tar.gz

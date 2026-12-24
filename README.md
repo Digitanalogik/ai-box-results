@@ -4,15 +4,41 @@ How much does the choice of coding agent change the time and work needed to solv
 
 | Campaign | Date | Workload | Runs | Explore | Download |
 |---|---|---|---:|---|---|
+| [LB2 · v1](campaigns/lb2-v1/README.md) | 2026-12-24 | 12 subjects × 10 tasks × 3 rounds on one model, and one task again with more memory | 396 | [Read the study](https://github.com/Digitanalogik/ai-box/blob/master/docs/results/lb2-study-2026-12-24.md) | [CSV and JSON](campaigns/lb2-v1/) |
 | [LB1 · v1](campaigns/lb1-v1/README.md) | 2026-12-20 | 8 agents × 2 models × 3 effort levels × 5 scenarios × 3 rounds | 720 | [Explore LB1](https://git.viest.in/lb1-v1/) | [CSV and JSON](campaigns/lb1-v1/) |
 
-**[Open the interactive report](https://git.viest.in/lb1-v1/)** · [All campaigns](https://git.viest.in/) · [Download offline HTML](https://github.com/Digitanalogik/ai-box-results/raw/refs/heads/main/docs/lb1-v1/index.html)
+[All campaigns](https://git.viest.in/) in the browser.
+
+## LB2 · Twelve subjects on ten tasks
+
+**All twelve solved about the same, but they did not cost the same.** They solved 24 to 30 of 30 tasks, and chance alone can explain that spread. It cannot explain the costs: time differs by a factor of 2.4 and memory by 5.5. **Pi was the fastest, and Codex CLI needed the least memory.** The [study](https://github.com/Digitanalogik/ai-box/blob/master/docs/results/lb2-study-2026-12-24.md) says which agent fits which job, what went wrong in every failed task, and what we got wrong.
+
+| Agent | Solved of 30 | Time, minutes | Output tokens | Peak memory, MiB | Energy, Wh |
+|---|---:|---:|---:|---:|---:|
+| Pi | 28 | 24.6 | 265 k | 101 | 115 |
+| DeepSeek Harness | 26 | 29.7 | 313 k | 171 | 136 |
+| Codex CLI | 26 | 30.1 | 333 k | 59 | 142 |
+| Goose | 26 | 31.7 | 356 k | 73 | 149 |
+| Mistral Vibe | 25 | 38.8 | 424 k | 323 | 176 |
+| OpenCode | 24 | 41.9 | 469 k | 291 | 195 |
+| Antigravity | 26 | 44.1 | 468 k | 287 | 196 |
+| Claude Code, `--bare` | 30 | 48.3 | 547 k | 95 | 227 |
+| Cline | 25 | 48.6 | 562 k | 278 | 231 |
+| Hermes | 27 | 52.0 | 541 k | 199 | 231 |
+| Claude Code | 28 | 55.3 | 591 k | 128 | 250 |
+| Qwen Code | 25 | 58.6 | 681 k | 210 | 279 |
+
+Sums over all 30 tasks, failed ones included. Energy is that of the graphics card. Memory leaves out S9, whose tests fill the container on purpose. OpenCode, Mistral Vibe and Cline failed that task in 9 of 9 runs with 512 MiB, and solved it in 9 of 9 with 1,024 MiB.
+
+The author of the study is a Claude model, and Claude Code is two of the subjects. [Files, warnings and how to rebuild every table](campaigns/lb2-v1/README.md).
+
+## LB1 · Eight agents on two local models
+
+**[Open the interactive report](https://git.viest.in/lb1-v1/)** · [Download offline HTML](https://github.com/Digitanalogik/ai-box-results/raw/refs/heads/main/docs/lb1-v1/index.html)
 
 Filter by model, effort, scenario or round. Inspect individual runs and export matching rows. To work offline, save the HTML file and open it in a browser.
 
 [Run table](campaigns/lb1-v1/runs.csv) · [Call table](campaigns/lb1-v1/calls.csv) · [Original JSON archive](campaigns/lb1-v1/evidence.tar.gz) · [Summary](campaigns/lb1-v1/summary.json) · [Checksums](campaigns/lb1-v1/SHA256SUMS)
-
-## LB1 · Eight agents on two local models
 
 **Pi was fastest on all three Qwen4 settings and on Qwen3.8 medium. Goose led on Qwen3.8 low and xhigh.** In all six conditions the same agent won in each of the three rounds. The fastest setup, Pi with Qwen4 low, took 70.92 seconds across 15 tasks.
 
@@ -39,6 +65,8 @@ Times cover client start to exit, including model calls and held runs. They excl
 
 ## Work with the results
 
+This part is about LB1. For LB2, see [check and rebuild](campaigns/lb2-v1/README.md#check-and-rebuild).
+
 The [methods and field guide](campaigns/lb1-v1/README.md) explains the workload, client versions, units, status labels and limits of the observations. The compressed archive contains the original plan and 720 machine-readable run records. You can derive new metrics from the records or start from the two CSV tables. Join them on `run_id`.
 
 From the root of this repository, use Python 3.10+ and GNU coreutils to verify the checksums and reproduce the tables, explorer and chart.
@@ -55,6 +83,8 @@ cmp build/lb1-v1/timing.svg campaigns/lb1-v1/timing.svg
 This checks all 240 combinations across three rounds, call order, cold starts, token and proposal counts, and model time. No GPU, network access or model weights are required. To regenerate the CSV files from the original measurements, follow the [evidence instructions](campaigns/lb1-v1/README.md#original-measurements).
 
 ## Cite the experiment
+
+*AI Box benchmark results, LB2 v1, 24 December 2026*. [Dataset](campaigns/lb2-v1/README.md) · [AI Box source 58f3477](https://github.com/Digitanalogik/ai-box/tree/58f3477025dbfaf80fdb15ab584c0aaae3cb78f9) · [Manifest](campaigns/lb2-v1/manifest.json) · [License](LICENSE).
 
 *AI Box benchmark results, LB1 v1, 20 December 2026*. [Dataset and methods](campaigns/lb1-v1/README.md) · [AI Box source 5bdf82e](https://github.com/Digitanalogik/ai-box-dev/tree/5bdf82e4b87f3d52b17f609fadd2a28bc56faba5) · [Manifest](campaigns/lb1-v1/manifest.json) · [License](LICENSE).
 
