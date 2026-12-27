@@ -99,6 +99,8 @@ A new campaign needs no new code:
 2. `python3 -B tools/report.py --new lb3-v1` starts `reports/lb3-v1.toml` with everything that the tables know. Replace every TODO in it. New agents and models get their names in `reports/site.toml`.
 3. `python3 -B tools/report.py --preview` builds the pages and draws the pictures for social media. The pictures need `rsvg-convert`.
 
+A page compares the agents of a campaign. If there is only one agent, it compares the model settings that this agent had, and the first chart shows solved tasks in place of memory.
+
 The words take their figures from the tables: `{pi.time}` becomes 24.6 min. The build stops if a table does not match its checksum, if a planned run is missing, if the words name a winner that the tables do not have, or if a page would replace a file that a published checksum covers. The first edition of the LB1 page is such a file. It stays at [lb1-v1](https://git.viest.in/lb1-v1/), and `tools/reproduce.py` still rebuilds it.
 
 ## Cite the experiment

@@ -32,5 +32,10 @@ qwen-code = "Qwen Code"
 vibe = "Mistral Vibe"
 
 [models]
+inkling = "Inkling 2 Mini"
+mistral-5-nano = "Mistral 5 Nano"
+muse15 = "Muse Glimmer 1.5"
 qwen4 = "Qwen4"
+qwen4-df2-1215 = "Qwen4 1215"
 qwen38 = "Qwen3.8"
+swift-qwen4-df2 = "Swift Qwen4"

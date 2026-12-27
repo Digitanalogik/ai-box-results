@@ -8,7 +8,7 @@
 <style>
 {{style}}</style>
 </head>
-<body>
+<body class="{{who}}s">
 <header class="hero">
 <div class="page">
 <nav aria-label="Pages">
@@ -32,7 +32,7 @@
 <form class="filter" id="filter" hidden aria-label="Choose runs"></form>
 
 <section id="needs">
-<h2>What each agent needed</h2>
+<h2>What each {{who}} needed</h2>
 {{lead_needs}}
 <p class="how">Sums over all chosen runs, failed ones too. The light part of a time bar is the agent itself, its tools and the tests. The rest is the model.</p>
 <label class="narrow">Show <select id="sort"></select></label>
@@ -41,9 +41,9 @@
 
 <div class="pair" id="pair" hidden>
 <section id="map">
-<h2>Time and memory together</h2>
+<h2>{{together}}</h2>
 {{lead_map}}
-<p class="how">Further left is faster, further down is leaner. Names in bold: no other agent is better in both.</p>
+<p class="how">Further left is faster, {{upwards}}. Names in bold: no other {{who}} is better in both.</p>
 <div class="chart" id="mapchart"></div>
 </section>
 <section id="ratio">
