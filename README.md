@@ -4,12 +4,14 @@ How much does the choice of coding agent change the time and work needed to solv
 
 | Campaign | Date | Workload | Runs | Explore | Download |
 |---|---|---|---:|---|---|
-| [LB2 · v1](campaigns/lb2-v1/README.md) | 2026-12-24 | 12 subjects × 10 tasks × 3 rounds on one model, and one task again with more memory | 396 | [Read the study](https://github.com/Digitanalogik/ai-box/blob/master/docs/results/lb2-study-2026-12-24.md) | [CSV and JSON](campaigns/lb2-v1/) |
-| [LB1 · v1](campaigns/lb1-v1/README.md) | 2026-12-20 | 8 agents × 2 models × 3 effort levels × 5 scenarios × 3 rounds | 720 | [Explore LB1](https://git.viest.in/lb1-v1/) | [CSV and JSON](campaigns/lb1-v1/) |
+| [LB2 · v1](campaigns/lb2-v1/README.md) | 2026-12-24 | 12 subjects × 10 tasks × 3 rounds on one model, and one task again with more memory | 396 | [Explore LB2](https://git.viest.in/lb2/) | [CSV and JSON](campaigns/lb2-v1/) |
+| [LB1 · v1](campaigns/lb1-v1/README.md) | 2026-12-20 | 8 agents × 2 models × 3 effort levels × 5 scenarios × 3 rounds | 720 | [Explore LB1](https://git.viest.in/lb1/) | [CSV and JSON](campaigns/lb1-v1/) |
 
 [All campaigns](https://git.viest.in/) in the browser.
 
 ## LB2 · Twelve subjects on ten tasks
+
+**[Open the interactive report](https://git.viest.in/lb2/)** · [Read the study](https://github.com/Digitanalogik/ai-box/blob/master/docs/results/lb2-study-2026-12-24.md)
 
 **All twelve solved about the same, but they did not cost the same.** They solved 24 to 30 of 30 tasks, and chance alone can explain that spread. It cannot explain the costs: time differs by a factor of 2.4 and memory by 5.5. **Pi was the fastest, and Codex CLI needed the least memory.** The [study](https://github.com/Digitanalogik/ai-box/blob/master/docs/results/lb2-study-2026-12-24.md) says which agent fits which job, what went wrong in every failed task, and what we got wrong.
 
@@ -34,7 +36,7 @@ The author of the study is a Claude model, and Claude Code is two of the subject
 
 ## LB1 · Eight agents on two local models
 
-**[Open the interactive report](https://git.viest.in/lb1-v1/)** · [Download offline HTML](https://github.com/Digitanalogik/ai-box-results/raw/refs/heads/main/docs/lb1-v1/index.html)
+**[Open the interactive report](https://git.viest.in/lb1/)** · [Download offline HTML](https://github.com/Digitanalogik/ai-box-results/raw/refs/heads/main/docs/lb1/index.html) · [First edition of the page](https://git.viest.in/lb1-v1/)
 
 Filter by model, effort, scenario or round. Inspect individual runs and export matching rows. To work offline, save the HTML file and open it in a browser.
 
@@ -81,6 +83,23 @@ cmp build/lb1-v1/timing.svg campaigns/lb1-v1/timing.svg
 ```
 
 This checks all 240 combinations across three rounds, call order, cold starts, token and proposal counts, and model time. No GPU, network access or model weights are required. To regenerate the CSV files from the original measurements, follow the [evidence instructions](campaigns/lb1-v1/README.md#original-measurements).
+
+## Build the pages
+
+All pages of [git.viest.in](https://git.viest.in/) have the same format. `tools/report.py` builds them from the published tables, with Python 3.11 or newer and nothing else:
+
+```sh
+python3 -B tools/report.py            # writes docs/
+python3 -B tools/report.py --check    # writes nothing, exit 1 if a page is out of date
+```
+
+A new campaign needs no new code:
+
+1. Put its tables, `manifest.json` and `SHA256SUMS` into its folder, for example `campaigns/lb3-v1/`.
+2. `python3 -B tools/report.py --new lb3-v1` starts `reports/lb3-v1.toml` with everything that the tables know. Replace every TODO in it. New agents and models get their names in `reports/site.toml`.
+3. `python3 -B tools/report.py --preview` builds the pages and draws the pictures for social media. The pictures need `rsvg-convert`.
+
+The words take their figures from the tables: `{pi.time}` becomes 24.6 min. The build stops if a table does not match its checksum, if a planned run is missing, if the words name a winner that the tables do not have, or if a page would replace a file that a published checksum covers. The first edition of the LB1 page is such a file. It stays at [lb1-v1](https://git.viest.in/lb1-v1/), and `tools/reproduce.py` still rebuilds it.
 
 ## Cite the experiment
 

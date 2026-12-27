@@ -1,6 +1,6 @@
 # LB2 v1 · Twelve subjects, ten tasks, one local model
 
-[Study with results and post-mortem](https://github.com/Digitanalogik/ai-box/blob/master/docs/results/lb2-study-2026-12-24.md) · [Plan written before the run](https://github.com/Digitanalogik/ai-box/blob/benchmark-v2.0.0/docs/results/lb2-study-plan-2026-12-23.md) · [Original JSON](evidence.tar.gz) · [Manifest](manifest.json) · [Checksums](SHA256SUMS)
+[Interactive report](https://git.viest.in/lb2/) · [Study with results and post-mortem](https://github.com/Digitanalogik/ai-box/blob/master/docs/results/lb2-study-2026-12-24.md) · [Plan written before the run](https://github.com/Digitanalogik/ai-box/blob/benchmark-v2.0.0/docs/results/lb2-study-plan-2026-12-23.md) · [Original JSON](evidence.tar.gz) · [Manifest](manifest.json) · [Checksums](SHA256SUMS)
 
 Eleven coding agents, one of them in two modes, worked on the same ten tasks in three rounds on 24 December 2026. All used the same local model, Qwen4-35B-A3B at the thinking level `high`, one request at a time. The series ran from the tag [`benchmark-v2.0.0`](https://github.com/Digitanalogik/ai-box/tree/benchmark-v2.0.0) of AI Box, commit `58f3477025dbfaf80fdb15ab584c0aaae3cb78f9`.
 

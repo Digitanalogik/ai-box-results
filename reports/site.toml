@@ -1,0 +1,36 @@
+# What all pages of git.viest.in share. tools/report.py reads this file and builds the pages.
+
+title = "AI Box results"
+headline = "Coding agents, measured in a sealed box"
+address = "https://git.viest.in/"
+author = "Tatu Soininen"
+author_link = "https://github.com/Digitanalogik"
+repository = "https://github.com/Digitanalogik/ai-box-results"
+source = "https://github.com/Digitanalogik/ai-box"
+license = "https://github.com/Digitanalogik/ai-box-results/blob/main/LICENSE"
+
+intro = """
+[AI Box](https://github.com/Digitanalogik/ai-box) runs coding agents in containers without a network and measures what
+they do. In a series, all of them get the same tasks and the same local models. Each small box is one run."""
+
+note = """
+**Compare agents within one series, not across two.** Limits, models and tasks changed between them."""
+
+[agents]
+antigravity = "Antigravity"
+claude-bare = "Claude Code --bare"
+claude-code = "Claude Code"
+claude-normal = "Claude Code"
+cline = "Cline"
+codex = "Codex CLI"
+deepseek = "DeepSeek Harness"
+goose = "Goose"
+hermes = "Hermes"
+opencode = "OpenCode"
+pi = "Pi"
+qwen-code = "Qwen Code"
+vibe = "Mistral Vibe"
+
+[models]
+qwen4 = "Qwen4"
+qwen38 = "Qwen3.8"

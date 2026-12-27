@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{head}}
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%23102e36'/%3E%3Cpath fill='%2392ddc9' d='M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2z'/%3E%3Cpath fill='%23f3bc74' d='M9 9h5v5H9z'/%3E%3C/svg%3E">
+<style>
+{{style}}</style>
+</head>
+<body>
+<header class="hero">
+<div class="page">
+<nav aria-label="Pages">
+<a class="home" href="../index.html">{{home}}</a>
+<span class="menu">{{menu}}</span>
+<span class="links">{{links}}</span>
+</nav>
+<h1>{{title}}</h1>
+<p class="summary">{{summary}}</p>
+<div class="scroll">{{wall}}</div>
+<div class="below"><ul class="legend">{{legend}}</ul><p id="hint">{{hint}}</p></div>
+</div>
+</header>
+
+<main class="page">
+<section>
+<h2>In short</h2>
+<dl class="answers">{{answers}}</dl>
+</section>
+
+<form class="filter" id="filter" hidden aria-label="Choose runs"></form>
+
+<section id="needs">
+<h2>What each agent needed</h2>
+{{lead_needs}}
+<p class="how">Sums over all chosen runs, failed ones too. The light part of a time bar is the agent itself, its tools and the tests. The rest is the model.</p>
+<label class="narrow">Show <select id="sort"></select></label>
+<table class="board" id="board" data-show="time">{{board}}</table>
+</section>
+
+<div class="pair" id="pair" hidden>
+<section id="map">
+<h2>Time and memory together</h2>
+{{lead_map}}
+<p class="how">Further left is faster, further down is leaner. Names in bold: no other agent is better in both.</p>
+<div class="chart" id="mapchart"></div>
+</section>
+<section id="ratio">
+<h2>Time compared with <select id="base" aria-label="Compare with"></select></h2>
+{{lead_ratio}}
+<p class="how">Each dot is a task, the bar is the average. The line shows how far the average could move with other tasks like these (95 %).</p>
+<div class="chart" id="ratiochart"></div>
+</section>
+</div>
+
+<section id="grid" hidden>
+<div class="title"><h2>Task by task</h2><span class="switches"><label>Figure <select id="measure"></select></label><label id="bybox">Columns <select id="by"></select></label></span></div>
+{{lead_grid}}
+<p class="how" id="gridhow"></p>
+<div class="scroll" role="group" aria-label="Task by task"><table class="grid" id="gridtable"></table></div>
+</section>
+
+<section id="problems">
+<h2>What went wrong</h2>
+{{lead_problems}}
+{{problems}}
+</section>
+
+<section id="runs" hidden>
+<h2>Every run</h2>
+<p class="how">Select a run to see its model calls and its memory. The choice of tasks and rounds above applies here too.</p>
+<div class="tools" id="tools"></div>
+<div class="scroll"><table class="list" id="list"></table></div>
+<div class="pages"><span id="count" aria-live="polite"></span><span><button type="button" id="back">Previous</button> <button type="button" id="next">Next</button></span></div>
+</section>
+
+<section id="about">
+<h2>About this series</h2>
+<div class="columns">
+<div>
+<h3>Read this before you compare</h3>
+<ul class="notes">{{notes}}</ul>
+<h3>Set-up</h3>
+<dl class="setup">{{setup}}</dl>
+</div>
+<div>
+<h3>Tasks</h3>
+<table class="plain tasks"><tbody>{{tasks}}</tbody></table>
+<h3>Files</h3>
+<p>All tables, the original JSON and their checksums are in {{files}}. The runs come from AI Box at the tag {{version}}, commit {{commit}}.</p>
+<p>This page works without a network. Save it, and it keeps working. <code>tools/report.py</code> in the <a href="{{repository}}">results repository</a> builds it from the tables.</p>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="page"><p>{{date}}, {{author}}</p></footer>
+
+<dialog id="run" aria-labelledby="runtitle"></dialog>
+<div id="tip" role="status" hidden></div>
+<noscript><p class="page">Turn on JavaScript to choose runs and to see the charts. All results are in the tables above.</p></noscript>
+<script type="application/json" id="data">{{data}}</script>
+<script>
+{{code}}</script>
+</body>
+</html>
