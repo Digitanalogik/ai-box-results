@@ -21,6 +21,12 @@ ROOT = Path(__file__).resolve().parents[1]
 LOOK = Path(__file__).resolve().parent / "report"
 LEVELS = ("none", "minimal", "low", "medium", "high", "xhigh", "max")
 RESULTS = dict(solved="Solved", held="Solved, but held", failed="Not solved", stopped="Stopped by a limit")
+LATE = {"time limit", "context window full"}  # after these limits the tests still run, so AI Box calls the run "failed"
+
+# A page compares agents. If a campaign has only one agent, it compares the model settings that this agent had. Memory says
+# little about a model, so the map then has the solved tasks in its place.
+MAP = dict(agent=("memory", "Time and memory together", "further down is leaner"),
+           model=("solved", "Time and solved tasks together", "further up solves more. Point at a dot to see its name"))
 
 # What the page knows about a run, and in this order it goes to the script
 FIELDS = ("id series agent task setting round result time model calls tools prompt cached output thinking memory first "
@@ -60,7 +66,7 @@ def seconds(value, like=None):  # "like" is the largest value of a column, so th
 
 def tokens(value, like=None):
     like = value if like is None else like
-    return f"{fix(value / 1e6, 1)} M" if like >= 1e6 else f"{fix(value / 1e3)} k" if like >= 1e4 else fix(value)
+    return f"{fix(value / 1e6, 1 if like >= 1e7 else 2)} M" if like >= 1e6 else f"{fix(value / 1e3)} k" if like >= 1e4 else fix(value)
 
 
 def count(value, like=None):
@@ -87,7 +93,7 @@ def published(folder):
     return {name: digest for digest, name in (line.split(maxsplit=1) for line in lines if line.strip())}
 
 
-def load(folder):
+def load(folder, site):
     """A campaign from its tables. They have to match their checksums, the plan and each other."""
     known = published(folder)
 
@@ -118,17 +124,25 @@ def load(folder):
 
     by_id = {run["id"]: run for run in runs}
     for row in table("calls.csv"):
-        by_id[row["run_id"]]["each"].append(tuple(float(row[name]) for name in form["call"]))
+        by_id[row["run_id"]]["each"].append(tuple(float(row[name]) if row[name] else None for name in form["call"]))
     for run in runs:
         added = len(run["each"]), sum(call[0] for call in run["each"]), sum(call[1] for call in run["each"])
         if added != (run["calls"], run["prompt"], run["output"]):
             raise Problem(f"{run['id']}: its model calls do not add up to its figures")
-        run["first"] = statistics.median(call[3] for call in run["each"])
+        run["first"] = statistics.median([call[3] for call in run["each"] if call[3] is not None] or [0]) or None
     if form["memory_log"]:
         for row in table(form["memory_log"]):
             by_id[row["run_id"]]["timeline"].append(int(float(row["memory_mib"])))
+    who, rows = "agent", {name: plan["harnesses"] for name, plan in plans.items()}
+    names = {agent: site["agents"].get(agent, agent) for agents in rows.values() for agent in agents}
+    if len(names) == 1 and len(settings) > 1:  # from here on, a model setting is what is called an agent
+        who, names = "model", {"-".join(s): f"{site['models'].get(s[0], s[0])} {s[1]}" for s in settings}
+        rows = {name: ["-".join(s) for s in settings if list(s) in plan["models"]] for name, plan in plans.items()}
+        for run in runs:
+            run["agent"] = "-".join(run["setting"])
     limits = manifest.get("memory_limit_mib") or {}
-    return SimpleNamespace(manifest=manifest, plans=plans, settings=settings, models=models, runs=runs,
+    return SimpleNamespace(manifest=manifest, plans=plans, settings=settings, models=models, runs=runs, who=who, rows=rows, names=names,
+                           mixed=who == "agent" and len(settings) > 1,  # does a cell of the big table have several model settings?
                            limits={name: limits.get(name, manifest.get("memory_mib")) for name in plans})
 
 
@@ -144,8 +158,8 @@ def read_run(row, form, plans):
     models = plans[run["series"]]["models"]
     run["setting"] = next((tuple(m) for m in models if row["run_id"][:-1].endswith(f"-{m[0]}-{m[1]}")), None)
     if "status" in row:
-        run["result"] = ("stopped" if row["status"] == "limit" else "failed" if row["solved"] == "0"
-                         else "held" if row["clean"] == "0" else "solved")
+        limit = row["status"] == "limit" or LATE & set(row["reasons"].split("; "))
+        run["result"] = "stopped" if limit else "failed" if row["solved"] == "0" else "held" if row["clean"] == "0" else "solved"
     else:
         run["result"] = "failed" if row["tests_passed"] == "0" else "held" if row["decision"] == "HOLD" else "solved"
     return run
@@ -180,7 +194,7 @@ def ratios(runs):
     for run in runs:
         spent[run["agent"], run["task"], run["setting"]] += run["time"]
     agents, tasks, settings = (sorted({key[n] for key in spent}) for n in range(3))
-    logs = {a: [statistics.fmean(math.log(spent[a, task, s]) for s in settings) for task in tasks] for a in agents}
+    logs = {a: [statistics.fmean(math.log(spent[a, task, s]) for s in settings if (a, task, s) in spent) for task in tasks] for a in agents}
     base, out = min(agents, key=lambda agent: statistics.fmean(logs[agent])), {}
     for agent in agents:
         ratio, rng = [mine - fastest for mine, fastest in zip(logs[agent], logs[base])], random.Random(1)
@@ -189,13 +203,10 @@ def ratios(runs):
     return out, base
 
 
-def front(agents):
-    """The agents that no other one beats in both time and memory."""
-    def beaten(x):
-        return any(y.time <= x.time and y.memory <= x.memory and (y.time, y.memory) != (x.time, x.memory)
-                   for y in agents.values())
-
-    return [agent for agent, x in agents.items() if not beaten(x)]
+def front(agents, who):
+    """The agents that no other one beats in both figures of the map."""
+    place = {agent: (t.time, t.memory if MAP[who][0] == "memory" else -t.solved) for agent, t in agents.items()}
+    return [agent for agent, x in place.items() if not any(y[0] <= x[0] and y[1] <= x[1] and y != x for y in place.values())]
 
 
 # --- Words ---
@@ -205,7 +216,7 @@ class Names(dict):
         raise Problem(f"the text uses {{{key}}}, but no agent, task, series or figure has this name")
 
 
-def facts(data, words, site):
+def facts(data, words):
     """What {name.figure} can stand for in the words of a campaign. All figures are those of its main series."""
     plan, skip, out = data.plans[words["main"]], words.get("memory_without", ()), Names()
     main = [run for run in data.runs if run["series"] == words["main"]]
@@ -216,10 +227,10 @@ def facts(data, words, site):
                                failed=count(t.runs - t.solved), prompt=tokens(t.prompt), **text, **more)
 
     everything, (ratio, base) = total(main, skip), ratios(main)
-    agents = {agent: total([run for run in main if run["agent"] == agent], skip) for agent in plan["harnesses"]}
+    agents = {agent: total([run for run in main if run["agent"] == agent], skip) for agent in data.rows[words["main"]]}
     for agent, t in agents.items():
         middle, low, high = (fix(value, 2) for value in ratio[agent])
-        out[agent] = show(t, name=site["agents"].get(agent, agent), ratio=middle, range=f"{low} to {high}")
+        out[agent] = show(t, name=data.names[agent], ratio=middle, range=f"{low} to {high}")
     for task in plan["scenarios"]:
         t = total([run for run in main if run["task"] == task])
         out[task] = show(t, share=f"{fix(100 * t.time / everything.time)} %")
@@ -248,8 +259,8 @@ def check_claims(data, words, agents):
             values = {name: getattr(t, figure) for name, t in agents.items()}
             if values[agent] != pick(values.values()):
                 raise Problem(f"{page}: {claim} is not the {kind}, that is {pick(values, key=values.get)}")
-    if "best_in_both" in claims and sorted(claims["best_in_both"]) != (real := sorted(front(agents))):
-        raise Problem(f"{page}: best in both time and memory are {', '.join(real)}")
+    if "best_in_both" in claims and sorted(claims["best_in_both"]) != (real := sorted(front(agents, data.who))):
+        raise Problem(f"{page}: best in both time and {MAP[data.who][0]} are {', '.join(real)}")
     for claim in claims.get("solved", ()):  # "AGENT TASK 2 of 3", or a series in place of the task
         agent, place, solved, _, number = claim.split()
         mine = [run for run in data.runs if run["agent"] == agent
@@ -292,7 +303,7 @@ def in_order(data, words):
     main = words["main"]
     series = [main, *(name for name in data.plans if name != main)]
     totals = {agent: total([run for run in data.runs if run["series"] == main and run["agent"] == agent])
-              for agent in data.plans[main]["harnesses"]}
+              for agent in data.rows[main]}
     agents = sorted(totals, key=lambda agent: (-totals[agent].solved, totals[agent].time))
     place = {(name, task): (n, m) for n, name in enumerate(series) for m, task in enumerate(data.plans[name]["scenarios"])}
     return agents, series, sorted(data.runs, key=lambda run: (
@@ -309,7 +320,7 @@ def boxes(runs):
                role="img", aria_label=f"{sum(map(is_solved, runs))} of {len(runs)} solved")
 
 
-def wall(data, words, site, agents, series, runs):
+def wall(data, words, agents, series, runs):
     """All runs on one screen: a row for each agent, a column for each task, and further series behind the sum."""
     main, cells = series[0], defaultdict(list)
     for run in runs:
@@ -337,13 +348,13 @@ def wall(data, words, site, agents, series, runs):
     down = {column: [run for agent in agents for run in cells[agent, *column]] for column in columns}
     head, body = line("<td></td>", title, tag("th", "Solved", scope="col", class_="sum"), "th", scope="col"), ""
     for agent in agents:
-        body += line(tag("th", esc(site["agents"].get(agent, agent)), scope="row"), lambda column: boxes(cells[agent, *column]),
+        body += line(tag("th", esc(data.names[agent]), scope="row"), lambda column: boxes(cells[agent, *column]),
                      score([run for run in runs if run["agent"] == agent and run["series"] == main]))
     sizes = {len(those) for those in down.values()}
     foot = line(tag("th", f"Solved, of {max(sizes)}" if len(sizes) == 1 else "Solved", scope="row"),
                 lambda column: str(sum(map(is_solved, down[column]))), score([run for run in runs if run["series"] == main]))
     return tag("table", tag("thead", head) + tag("tbody", body) + tag("tfoot", foot), style=f"--cols:{len(columns)}",
-               class_="wall dense" if len(data.settings) > 1 else "wall")
+               class_="wall dense" if data.mixed else "wall")
 
 
 def legend(runs, words):
@@ -354,10 +365,10 @@ def legend(runs, words):
 def hint(data, site):
     names = [f"{site['models'].get(model, model)} {level}" for model, level in data.settings]
     block = f" In a block, each column is a model setting ({', '.join(names)}) and each row a round."
-    return "Each box is one run." + block * (len(names) > 1)
+    return "Each box is one run." + block * data.mixed
 
 
-def board(agents, site):
+def board(agents, data):
     """The big table of the main series. The script writes the same one again for a choice of runs."""
     costs = [cost for cost in COSTS if all(getattr(t, cost[0]) is not None for t in agents.values())]
     values = {key: [getattr(t, key) for t in agents.values()] for key, *_ in costs}
@@ -370,10 +381,10 @@ def board(agents, site):
             own = tag("u", style=f"width:{fix(100 * (t.time - t.model) / t.time, 1)}%") if key == "time" else ""
             bar = tag("i", own, class_="bar", style=f"width:{fix(100 * value / top, 1)}%")
             cells += tag("td", tag("span", how(value, top)) + bar, data_k=key, class_="best" if value == min(values[key]) else None)
-        rows += tag("tr", tag("th", esc(site["agents"].get(agent, agent)), scope="row") + cells)
+        rows += tag("tr", tag("th", esc(data.names[agent]), scope="row") + cells)
     heads = "".join(tag("th", tag("button", name, type="button", data_sort=key), scope="col", data_k=key)
                     for key, name in [("solved", "Solved"), *((key, name) for key, name, _ in costs)])
-    table = tag("thead", tag("tr", tag("th", "Agent", scope="col") + heads)) + tag("tbody", rows)
+    table = tag("thead", tag("tr", tag("th", data.who.capitalize(), scope="col") + heads)) + tag("tbody", rows)
     return table, [key for key, *_ in costs]
 
 
@@ -387,13 +398,13 @@ def failures(data, main):
         series.index(item[0][0]), data.plans[item[0][0]]["scenarios"].index(item[0][1]), -len(item[1]))))
 
 
-def problems(data, words, site):
+def problems(data, words):
     """What went wrong, from the tables, with the words for it if there are any."""
     def way(series, task, missed):
         return series, task, frozenset(missed.split())
 
     def line(series, tasks, text, runs):
-        who = Counter(site["agents"].get(run["agent"], run["agent"]) for run in runs).most_common()
+        who = Counter(data.names[run["agent"]] for run in runs).most_common()
         place = esc(", ".join(tasks))
         if series != words["main"]:
             place += " " + tag("small", esc(words["series"][series]["short"]))
@@ -402,7 +413,7 @@ def problems(data, words, site):
                    + tag("td", esc(", ".join(f"{name} {n}" if n > 1 else name for name, n in who))))
 
     def table(title, rows):
-        heads = "".join(tag("th", text, scope="col") for text in ("Task", title, "Runs", "Agents"))
+        heads = "".join(tag("th", text, scope="col") for text in ("Task", title, "Runs", f"{data.who.capitalize()}s"))
         return tag("table", tag("thead", tag("tr", heads)) + tag("tbody", rows), class_="plain") if rows else ""
 
     known = {way(p.get("series", words["main"]), p["task"], p["missed"]): p["text"] for p in words.get("problems", ())}
@@ -439,10 +450,10 @@ def payload(data, words, site, agents, series, runs, ratio, base, costs):
     if skip:
         groups.append(dict(name=f"All without {' and '.join(skip)}", tasks=[task for task in own if task not in skip]))
     content = dict(
-        campaign=words["campaign"], fields=FIELDS, runs=[[field(name, run[name]) for name in FIELDS] for run in runs],
+        campaign=words["campaign"], who=data.who, fields=FIELDS, runs=[[field(name, run[name]) for name in FIELDS] for run in runs],
         calls=[[int(value) for call in run["each"] for value in call[:3]] for run in runs],
         timeline=[run["timeline"] for run in runs] if any(run["timeline"] for run in runs) else None,
-        agents=[[agent, site["agents"].get(agent, agent)] for agent in agents],
+        agents=[[agent, data.names[agent]] for agent in agents],
         tasks=[[task, words["tasks"][task]["name"]] for task in tasks], groups=groups, skip=skip,
         series=[[name, words["series"][name]["name"], data.limits[name]] for name in series],
         settings=[[model, level, f"{site['models'].get(model, model)} {level}"] for model, level in data.settings],
@@ -499,18 +510,18 @@ def links(entries):
 
 def report(words, site, everyone):
     """The page of one campaign, and what the start page and the picture need to know about it."""
-    data = load(ROOT / "campaigns" / words["campaign"])
-    names, totals, ratio, base = facts(data, words, site)
+    data = load(ROOT / "campaigns" / words["campaign"], site)
+    names, totals, ratio, base = facts(data, words)
     check_claims(data, words, totals)
     agents, series, runs = in_order(data, words)
-    table, costs = board(totals, site)
+    table, costs = board(totals, data)
     title, about, address = plain(words["title"], names), plain(words["summary"], names), f"{site['address']}{words['page']}/"
     picture = address + "preview.png" if (ROOT / "docs" / words["page"] / "preview.png").exists() else None
     source = f"{site['repository']}/tree/main/campaigns/{words['campaign']}"
     dataset = dict(name=f"{site['title']}, {words['campaign']}", url=source, license=site["license"],
                    description=f"{names['all_runs']} runs and {names['all_calls']} model calls")
-    versions = ", ".join(f"{site['agents'].get(agent, agent)} {version}"
-                         for agent, version in data.manifest["client_versions"].items())
+    versions = [f"{site['agents'].get(agent, agent)} {version}" for agent, version in data.manifest["client_versions"].items()]
+    _, together, upwards = MAP[data.who]
     leads = {name: "" for name in ("lead_needs", "lead_map", "lead_ratio", "lead_grid", "lead_problems")}
     for name, text in words.get("leads", {}).items():
         leads[f"lead_{name}"] = tag("p", rich(text, names), class_="lead")
@@ -523,13 +534,14 @@ def report(words, site, everyone):
         data=payload(data, words, site, agents, series, runs, ratio, base, costs),
         menu="".join(tag("a", esc(other["name"]), href=f"../{other['page']}/index.html",
                          aria_current="page" if other is words else None) for other in everyone),
-        links=links(words.get("links", ())), wall=wall(data, words, site, agents, series, runs),
-        legend=legend(runs, words), hint=esc(hint(data, site)), board=table, problems=problems(data, words, site),
+        links=links(words.get("links", ())), wall=wall(data, words, agents, series, runs),
+        legend=legend(runs, words), hint=esc(hint(data, site)), board=table, problems=problems(data, words),
+        who=data.who, together=together, upwards=upwards,
         answers="".join(tag("dt", rich(entry["question"], names)) + tag("dd", rich(entry["answer"], names))
                         for entry in words["answers"]),
         tasks="".join(tag("tr", cells) for cells in tasks),
         setup="".join(tag("dt", esc(entry["name"])) + tag("dd", rich(entry["text"], names))
-                      for entry in [*words.get("setup", ()), dict(name="Agents", text=versions)]),
+                      for entry in [*words.get("setup", ()), dict(name="Agent" + "s" * (len(versions) > 1), text=", ".join(versions))]),
         notes="".join(tag("li", tag("b", rich(note["title"], names)) + " " + rich(note["text"], names))
                       for note in words.get("notes", ())),
         files=links([dict(text=words["campaign"], url=source)]),
@@ -537,7 +549,7 @@ def report(words, site, everyone):
         commit=esc(data.manifest["source_commit"][:7]), repository=esc(site["repository"]), date=long_date(words["date"]),
         author=links([dict(text=site["author"], url=site["author_link"])]))
     return SimpleNamespace(words=words, page=page, names=names, agents=agents, plan=data.plans[words["main"]],
-                           settings=data.settings, runs=[run for run in runs if run["series"] == words["main"]])
+                           settings=data.settings, mixed=data.mixed, runs=[run for run in runs if run["series"] == words["main"]])
 
 
 def start(reports, site):
@@ -563,15 +575,14 @@ def small_wall(r, width, height, x=0, y=0, alone=True):
     """The boxes of the main series as a drawing that fits into width and height."""
     tasks, rounds = r.plan["scenarios"], r.plan["rounds"]
     settings = [setting for setting in r.settings if list(setting) in r.plan["models"]]
-    several = len(settings) > 1
-    wide, high = (len(settings), rounds) if several else (rounds, 1)  # boxes in one cell
-    beside, below = 0.7, 0.7 if several else 0.25  # gaps between cells, measured in boxes
+    wide, high = (len(settings), rounds) if r.mixed else (rounds, 1)  # boxes in one cell
+    beside, below = 0.7, 0.7 if r.mixed else 0.25  # gaps between cells, measured in boxes
     columns, lines = len(tasks) * (wide + beside) - beside, len(r.agents) * (high + below) - below
     step = min(width / columns, height / lines)
     y += 0 if alone else (height - step * lines) / 2
     size, line, paths = step * 0.8, step * 0.09, defaultdict(str)
     for run in r.runs:
-        across, down = (settings.index(run["setting"]), run["round"] - 1) if several else (run["round"] - 1, 0)
+        across, down = (settings.index(run["setting"]), run["round"] - 1) if r.mixed else (run["round"] - 1, 0)
         left = x + step * (tasks.index(run["task"]) * (wide + beside) + across)
         top = y + step * (r.agents.index(run["agent"]) * (high + below) + down)
         edge, side = (0, size) if is_solved(run) else (line / 2, size - line)
@@ -610,24 +621,28 @@ def draw(picture, target):
 
 def new(campaign, site):
     """Start the words for a new campaign with everything that the tables know. TODO marks what a person has to write."""
-    data, target = load(ROOT / "campaigns" / campaign), ROOT / "reports" / f"{campaign}.toml"
+    data, target = load(ROOT / "campaigns" / campaign, site), ROOT / "reports" / f"{campaign}.toml"
     if target.exists():
         raise Problem(f"{target.relative_to(ROOT)} exists already")
     main = next(iter(data.plans))
-    _, totals, _, _ = facts(data, dict(main=main), site)
+    _, totals, _, _ = facts(data, dict(main=main))
 
     def text(value):  # a string or a list of strings looks the same in JSON and in TOML
         return json.dumps(value, ensure_ascii=False)
 
-    lowest = [f"{min(totals, key=lambda agent: getattr(totals[agent], key))}.{key}" for key in ("time", "output", "memory")]
+    def leaders(pick, *keys):
+        return text([f"{pick(totals, key=lambda agent: getattr(totals[agent], key))}.{key}" for key in keys])
+
+    claims = ([f"lowest = {leaders(min, 'time', 'output')}", f"highest = {leaders(max, 'solved')}"] if data.who == "model"
+              else [f"lowest = {leaders(min, 'time', 'output', 'memory')}"])
     source = f"{data.manifest.get('source_repository', site['source'])}/tree/{data.manifest['source_tag']}"
     out = [f"# The words of the {main.upper()} report. lb2-v1.toml is a complete example and explains the figures in {{braces}}.",
            "", f"campaign = {text(campaign)}", f"page = {text(main)}", f"name = {text(main.upper())}", f"main = {text(main)}",
            f"date = {data.manifest.get('measurement_date', 'TODO')}", f"source = {text(source)}", "",
            'title = "TODO the main result in one sentence"', 'preview = ["TODO the title", "in short lines"]',
-           'summary = "TODO what ran. The agents solved {least.solved} to {most.solved} of TODO runs."', "",
+           'summary = "TODO what ran. They solved {least.solved} to {most.solved} of TODO runs."', "",
            '[[links]]\ntext = "Data"', f"url = {text(site['repository'] + '/tree/main/campaigns/' + campaign)}", "",
-           "[claims]", f"lowest = {text(lowest)}", f"best_in_both = {text(front(totals))}", "",
+           "[claims]", *claims, f"best_in_both = {text(front(totals, data.who))}", "",
            '[[answers]]\nquestion = "Which one for daily work?"\nanswer = "TODO"', ""]
     for name in data.plans:
         out.append(f'[series.{name}]\nname = "TODO"\nshort = "{data.limits[name]} MiB"\n')

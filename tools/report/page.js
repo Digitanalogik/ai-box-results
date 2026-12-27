@@ -6,6 +6,9 @@ const D = JSON.parse(document.getElementById("data").textContent);
 const at = name => document.getElementById(name);
 const [SOLVED, HELD, FAILED, STOPPED] = [0, 1, 2, 3]; // places in D.results
 const RUNS = D.runs.map((row, n) => Object.fromEntries([["n", n], ...D.fields.map((field, k) => [field, row[k]])]));
+const WHO = D.who, // what the rows are: every "agent", or with one agent in a series every "model" setting
+  ROW = WHO === "model" ? "Model" : "Agent",
+  MIXED = WHO === "agent" && D.settings.length > 1; // has a row runs with several model settings?
 const DRAWN = new Set(["svg", "g", "line", "circle", "rect", "text", "path"]);
 
 function make(name, attributes, ...children) {
@@ -28,7 +31,7 @@ const fix = (value, digits = 0) =>
 const seconds = (value, like = value) =>
   like >= 120 ? `${fix(value / 60, 1)} min` : `${fix(value, like >= 9.95 ? 0 : 1)} s`;
 const tokens = (value, like = value) =>
-  like >= 1e6 ? `${fix(value / 1e6, 1)} M` : like >= 1e4 ? `${fix(value / 1e3)} k` : fix(value);
+  like >= 1e6 ? `${fix(value / 1e6, like >= 1e7 ? 1 : 2)} M` : like >= 1e4 ? `${fix(value / 1e3)} k` : fix(value);
 const mebibytes = value => `${fix(value)} MiB`;
 const wattHours = (value, like = value) => `${fix(value, like >= 10 ? 0 : 1)} Wh`;
 const count = value => fix(value);
@@ -190,11 +193,11 @@ function drawFilter() {
     D.settings.length < 2
       ? []
       : [
-          ["", `All ${D.settings.length} settings`],
+          ["", MIXED ? `All ${D.settings.length} settings` : `All ${D.models.length} models`],
           ...D.models.flatMap(([model, name]) => [
-            [model, `${name}, all levels`],
+            [model, MIXED ? `${name}, all levels` : name],
             ...D.settings
-              .filter(setting => setting[0] === model)
+              .filter(setting => MIXED && setting[0] === model)
               .map(setting => [setting.slice(0, 2).join("-"), setting[2]]),
           ]),
         ];
@@ -296,31 +299,34 @@ const touching = (a, b) =>
   Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
 
 function drawMap(totals) {
-  const box = at("mapchart"),
+  // Upwards the map has the memory of an agent, or the tasks that a model solved. Of these, more is better. There can be
+  // many models with long names, so a name stands next to its dot or, without room for it, is left out.
+  const models = WHO === "model",
+    box = at("mapchart"),
+    points = [...totals].map(([agent, t]) => ({ agent, t })),
     W = Math.max(300, box.clientWidth),
-    H = Math.min(470, Math.max(360, W * 0.82));
-  const [left, right, top, bottom] = [46, 12, 34, 46],
-    points = [...totals].map(([agent, t]) => ({ agent, t }));
+    H = Math.max(Math.min(470, Math.max(360, W * 0.82)), models ? points.length * 28 : 0);
+  const [left, right, top, bottom] = [46, 12, models ? 52 : 34, 46];
   const inMinutes = largest(points.map(p => p.t.time)) >= 120,
     unit = inMinutes ? 60 : 1;
+  const up = t => (models ? t.solved : t.memory),
+    good = (a, b) => (models ? up(a) >= up(b) : up(a) <= up(b));
   const maxX = largest(points.map(p => p.t.time / unit)) * 1.08,
-    maxY = largest(points.map(p => p.t.memory)) * 1.1;
+    minY = models ? Math.max(0, smallest(points.map(p => up(p.t))) - 1) : 0,
+    maxY = models ? points[0].t.runs : largest(points.map(p => up(p.t))) * 1.1;
   const x = value => left + ((W - left - right) * value) / maxX,
-    y = value => H - bottom - ((H - top - bottom) * value) / maxY;
+    y = value => H - bottom - ((H - top - bottom) * (value - minY)) / (maxY - minY);
   const front = new Set(
     points
       .filter(
-        p =>
-          !points.some(
-            o => o.t.time <= p.t.time && o.t.memory <= p.t.memory && (o.t.time < p.t.time || o.t.memory < p.t.memory),
-          ),
+        p => !points.some(o => o.t.time <= p.t.time && good(o.t, p.t) && (o.t.time < p.t.time || up(o.t) !== up(p.t))),
       )
       .map(p => p.agent),
   );
   const parts = [];
-  for (const value of ticks(maxY, 5))
+  for (const value of ticks(maxY - minY, models ? Math.min(5, maxY - minY) : 5).map(step => minY + step))
     parts.push(
-      make("line", { class: value ? "rule" : "axis", x1: left, x2: W - right, y1: y(value), y2: y(value) }),
+      make("line", { class: value > minY ? "rule" : "axis", x1: left, x2: W - right, y1: y(value), y2: y(value) }),
       make("text", { class: "soft", x: left - 9, y: y(value) + 5, "text-anchor": "end" }, fix(value)),
     );
   for (const value of ticks(maxX, W < 420 ? 4 : 6))
@@ -332,23 +338,23 @@ function drawMap(totals) {
       ),
     );
   parts.push(
-    make("text", { class: "soft", x: 0, y: 14 }, "Peak memory, MiB"),
+    make("text", { class: "soft", x: 0, y: 14 }, models ? `Solved of ${maxY} runs` : "Peak memory, MiB"),
     make(
       "text",
       { class: "soft", x: W - right, y: H - 3, "text-anchor": "end" },
       `Time for ${points[0].t.runs} runs, ${inMinutes ? "minutes" : "seconds"}`,
     ),
   );
-  const dots = points.map(p => [x(p.t.time / unit) - 8, y(p.t.memory) - 8, x(p.t.time / unit) + 8, y(p.t.memory) + 8]),
+  const dots = points.map(p => [x(p.t.time / unit) - 8, y(up(p.t)) - 8, x(p.t.time / unit) + 8, y(up(p.t)) + 8]),
     taken = [];
   points
     .map((p, n) => ({ ...p, n }))
-    .sort((a, b) => front.has(b.agent) - front.has(a.agent) || a.t.memory - b.t.memory)
+    .sort((a, b) => front.has(b.agent) - front.has(a.agent) || up(a.t) - up(b.t))
     .forEach(({ agent, t, n }) => {
       const name = D.agents[agent][1],
         strong = front.has(agent),
         cx = x(t.time / unit),
-        cy = y(t.memory),
+        cy = y(up(t)),
         wide = width(name, 15, strong ? 650 : 400);
       const places = [
         [11, 5, "start"],
@@ -367,30 +373,32 @@ function drawMap(totals) {
         [-22, -44, "end"],
         [22, 52, "start"],
         [-22, 52, "end"],
-      ].map(([dx, dy, anchor], rank) => {
-        const start = cx + dx - (anchor === "end" ? wide : anchor === "middle" ? wide / 2 : 0),
-          area = [start - 2, cy + dy - 13, start + wide + 2, cy + dy + 4];
-        const outside =
-          Math.max(0, left - area[0]) + Math.max(0, area[2] - W) + Math.max(0, area[3] - (H - bottom)) * 3;
-        return {
-          dx,
-          dy,
-          anchor,
-          area,
-          cost:
-            outside * 60 +
-            rank * 3 +
-            [...dots.filter((_, k) => k !== n), ...taken].reduce((sum, other) => sum + touching(area, other), 0),
-        };
-      });
-      const place = places.reduce((a, b) => (b.cost < a.cost ? b : a));
-      taken.push(place.area);
+      ]
+        .slice(0, models && !strong ? 8 : 16)
+        .map(([dx, dy, anchor], rank) => {
+          const start = cx + dx - (anchor === "end" ? wide : anchor === "middle" ? wide / 2 : 0),
+            area = [start - 2, cy + dy - 13, start + wide + 2, cy + dy + 4];
+          const outside =
+            Math.max(0, left - area[0]) +
+            Math.max(0, area[2] - W) +
+            Math.max(0, 18 - area[1]) * 3 +
+            Math.max(0, area[3] - (H - bottom)) * 3;
+          const covers = [...dots.filter((_, k) => k !== n), ...taken].reduce(
+            (sum, other) => sum + touching(area, other),
+            0,
+          );
+          return { dx, dy, anchor, area, covers: covers + outside * 10, cost: outside * 60 + rank * 3 + covers };
+        });
+      const place = places.reduce((a, b) => (b.cost < a.cost ? b : a)),
+        named = strong || !models || place.covers < 40;
+      if (named) taken.push(place.area);
       const far = Math.abs(place.dy) > 25; // a thin line to the dot when the name does not stand next to it
       parts.push(
         make(
           "g",
           { "data-tip": `${name}\n${seconds(t.time)}\n${mebibytes(t.memory)}\n${t.solved} of ${t.runs} solved` },
-          far &&
+          named &&
+            far &&
             make("line", {
               class: "axis",
               x1: cx,
@@ -400,11 +408,12 @@ function drawMap(totals) {
             }),
           make("circle", { class: strong ? "dot front" : "dot", cx, cy, r: 7 }),
           make("circle", { class: "over", cx, cy, r: 15 }),
-          make(
-            "text",
-            { x: cx + place.dx, y: cy + place.dy, "text-anchor": place.anchor, class: strong && "strong" },
-            name,
-          ),
+          named &&
+            make(
+              "text",
+              { x: cx + place.dx, y: cy + place.dy, "text-anchor": place.anchor, class: strong && "strong" },
+              name,
+            ),
         ),
       );
     });
@@ -414,7 +423,7 @@ function drawMap(totals) {
       {
         viewBox: `0 0 ${W} ${H}`,
         role: "img",
-        "aria-label": "Time and peak memory of every agent. The table above has the same figures.",
+        "aria-label": `Time and ${models ? "solved tasks" : "peak memory"} of every ${WHO}. The table above has the same figures.`,
       },
       parts,
     ),
@@ -443,8 +452,11 @@ function ratios(groups, base) {
       }),
     ]),
   );
+  // Without the asked one, because a choice of a model left it out, compare with the fastest
+  if (!logs.has(base)) base = [...logs.keys()].reduce((a, b) => (mean(logs.get(b)) < mean(logs.get(a)) ? b : a));
   const known = isWhole() && D.agents[base][0] === D.base;
   return {
+    base,
     tasks,
     rows: [...logs]
       .map(([agent, own]) => {
@@ -468,14 +480,24 @@ function ratios(groups, base) {
   };
 }
 function drawRatio(groups) {
-  const base = D.agents.findIndex(([key]) => key === state.base),
-    { tasks, rows } = ratios(groups, base);
+  const { base, tasks, rows } = ratios(
+    groups,
+    D.agents.findIndex(([key]) => key === state.base),
+  );
+  options(
+    at("base"),
+    [...groups.keys()].map(agent => D.agents[agent]),
+    D.agents[base][0],
+  );
   const box = at("ratiochart"),
     W = Math.max(300, box.clientWidth),
     size = 15,
     line = 34,
     top = 34;
-  const left = Math.min(W * 0.36, 14 + largest(rows.map(row => width(D.agents[row.agent][1], size, 650)))),
+  const left = Math.min(
+      W * (WHO === "model" ? 0.5 : 0.36),
+      14 + largest(rows.map(row => width(D.agents[row.agent][1], size, 650))),
+    ),
     right = 56,
     H = top + rows.length * line + 6;
   const values = rows.flatMap(row => row.each),
@@ -547,7 +569,7 @@ function drawRatio(groups) {
 
 function drawGrid(groups, totals) {
   const [, name, value, how, unit, sums] = MEASURES.find(([key]) => key === state.figure),
-    several = new Set(chosen().map(run => run.setting)).size > 1;
+    several = MIXED && new Set(chosen().map(run => run.setting)).size > 1;
   const by = several ? state.by : "tasks",
     field = by === "tasks" ? "task" : "setting";
   at("bybox").hidden = !several;
@@ -578,7 +600,7 @@ function drawGrid(groups, totals) {
       make(
         "tr",
         null,
-        make("th", { scope: "col" }, "Agent"),
+        make("th", { scope: "col" }, ROW),
         columns.map(column =>
           by === "tasks"
             ? make("th", { scope: "col" }, D.tasks[column][0], make("span", null, D.tasks[column][1]))
@@ -637,7 +659,7 @@ function few(runs, solved) {
 
 const LIST = [
   ["result", "Result"],
-  ["agent", "Agent"],
+  ["agent", ROW],
   ["task", "Task"],
   ["setting", "Model"],
   ["round", "Round"],
@@ -645,7 +667,7 @@ const LIST = [
   ["calls", "Model calls"],
   ["output", "Output tokens"],
   ["memory", "Peak memory"],
-].filter(([key]) => key !== "setting" || D.settings.length > 1);
+].filter(([key]) => key !== "setting" || MIXED);
 const named = {
   agent: run => D.agents[run.agent][1],
   task: run => D.tasks[run.task][0],
@@ -656,13 +678,14 @@ const PAGE = 15;
 let found = [];
 
 function drawTools() {
-  const example = `r1-${D.agents[RUNS[0].agent][0]}-${named.task(RUNS[0]).toLowerCase()}`;
+  const [who, task] = [D.agents[RUNS[0].agent][0], named.task(RUNS[0]).toLowerCase()],
+    example = WHO === "model" ? `${task}-${who}` : `r1-${who}-${task}`; // a part of a run's name
   const box = at("tools"),
     agent = make("select"),
     result = make("select"),
     find = make("input", { type: "search", placeholder: `for example ${example}`, spellcheck: "false" }),
     save = make("button", { type: "button" }, "Download as CSV");
-  options(agent, [["", "All agents"], ...D.agents.map(([key, name]) => [key, name])], state.agent);
+  options(agent, [["", `All ${WHO}s`], ...D.agents.map(([key, name]) => [key, name])], state.agent);
   options(
     result,
     [
@@ -673,7 +696,7 @@ function drawTools() {
   );
   find.value = state.find;
   box.replaceChildren(
-    make("label", null, "Agent", agent),
+    make("label", null, ROW, agent),
     make("label", null, "Result", result),
     make("label", null, "Run", find),
     save,
@@ -756,7 +779,7 @@ function drawList() {
   at("list").replaceChildren(make("thead", null, make("tr", null, head)), make("tbody", null, rows));
   at("count").textContent = found.length
     ? `${count(page * PAGE + 1)} to ${count(page * PAGE + rows.length)} of ${count(found.length)} runs`
-    : "No run matches. Clear the search or choose another agent or result.";
+    : `No run matches. Clear the search or choose another ${WHO} or result.`;
   at("back").disabled = !page;
   at("next").disabled = (page + 1) * PAGE >= found.length;
 }
@@ -764,7 +787,7 @@ function download() {
   const columns = [
     ["run_id", run => run.id],
     ["series", run => D.series[run.series][0]],
-    ["agent", run => D.agents[run.agent][0]],
+    ["agent", run => (WHO === "agent" ? D.agents[run.agent][0] : null)],
     ["task", named.task],
     ["model", run => D.settings[run.setting][0]],
     ["level", run => D.settings[run.setting][1]],
@@ -895,7 +918,7 @@ function openRun(n) {
   next.addEventListener("click", () => openRun(n + 1));
   const where = [
     `round ${run.round}`,
-    D.settings.length > 1 && D.settings[run.setting][2],
+    MIXED && D.settings[run.setting][2],
     D.series.length > 1 && D.series[run.series][2] && `${count(D.series[run.series][2])} MiB`,
   ]
     .filter(Boolean)
@@ -910,13 +933,13 @@ function openRun(n) {
     ["Time", seconds(run.time)],
     ["of it the model", seconds(run.model)],
     ["Model calls", count(run.calls)],
-    ["Tool calls", count(run.tools)],
+    ["Tool calls", run.tools == null ? null : count(run.tools)],
     ["Output tokens", count(run.output)],
     ["of them thinking", run.thinking == null ? null : count(run.thinking)],
     ["Prompt tokens", count(run.prompt)],
     ["from the cache", `${fix((100 * run.cached) / run.prompt)} %`],
     ["Peak memory", mebibytes(run.memory)],
-    ["Programs started", count(run.programs)],
+    ["Programs started", run.programs == null ? null : count(run.programs)],
     ["Processor time", run.cpu == null ? null : seconds(run.cpu)],
     ["Energy", run.energy == null ? null : wattHours(run.energy)],
   ].filter(([, value]) => value != null);
@@ -989,7 +1012,7 @@ function describe(run) {
   return [
     `${named.agent(run)} on ${named.task(run)}`,
     D.results[run.result][1],
-    `Round ${run.round}${D.settings.length > 1 ? `, ${named.setting(run)}` : ""}${run.series ? `, ${D.series[run.series][1]}` : ""}`,
+    `Round ${run.round}${MIXED ? `, ${named.setting(run)}` : ""}${run.series ? `, ${D.series[run.series][1]}` : ""}`,
     `${seconds(run.time)}, ${count(run.calls)} model calls`,
   ].join("\n");
 }
@@ -1071,7 +1094,6 @@ function update() {
   drawList();
   for (const [name, value] of [
     ["sort", state.sort === "solved" ? "time" : state.sort],
-    ["base", state.base],
     ["measure", state.figure],
     ["by", state.by],
   ])
@@ -1086,11 +1108,6 @@ function begin() {
     at("sort"),
     COSTS.map(([key, name]) => [key, name]),
     state.sort,
-  );
-  options(
-    at("base"),
-    D.agents.map(([key, name]) => [key, name]),
-    state.base,
   );
   options(
     at("measure"),
