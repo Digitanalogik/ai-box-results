@@ -124,7 +124,7 @@ p, li, dd { text-wrap: pretty }
 .board { width: 100% }
 .board th, .board td { padding: 0 22px 0 0; vertical-align: baseline }
 .board thead th { padding-bottom: 8px; border-bottom: 1px solid var(--line) }
-.board button { border: 0; background: none; padding: 4px 0; font-weight: 600; font-size: 15.5px }
+.board button { border: 0; background: none; padding: 4px 0; font-weight: 600; font-size: 15.5px; text-align: left }
 .board button:hover { text-decoration: underline; text-underline-offset: 3px }
 [aria-sort] button::after { content: ""; display: inline-block; margin-left: 6px; border: 4.5px solid transparent; border-bottom-color: currentColor; vertical-align: 2px }
 [aria-sort=descending] button::after { border-bottom-color: transparent; border-top-color: currentColor; vertical-align: -2px }
@@ -241,6 +241,26 @@ dialog .result { margin: 8px 0 18px }
 .start footer { margin-top: 28px !important; color: var(--hero-soft) }
 .start footer p { max-width: 46em; border: 0; padding: 0 0 12px }
 .start article:last-child { border-bottom: 1px solid var(--hero-line) }
+
+/* In a window of medium width, such as a tablet, the tables get narrower so that their last column stays in sight */
+@media (min-width: 760px) and (max-width: 1199px) {
+  .wall { --box: clamp(9px, 2vw - 8px, 16px); --gap: clamp(2px, .35vw, 4px); font-size: clamp(14px, .45vw + 10.6px, 16px) }
+  .wall th, .wall td { padding-right: clamp(6px, 3vw - 16px, 20px) }
+  .wall tbody th { padding-right: clamp(10px, 2.7vw - 6.4px, 26px) }
+  .wall .apart { padding-left: clamp(4px, 2.4vw - 13px, 16px) }
+  .wall thead span { font-size: 12.5px }
+}
+@media (min-width: 760px) and (max-width: 999px) {
+  .wall thead span, .list td span { display: none }
+  .wall thead .other span { display: block; font-size: 11px }
+  .wall.dense { --box: clamp(9px, 1.5vw - 1px, 13px); --gap: 2.4px }
+  .wall.dense th, .wall.dense td { padding-right: 14px }
+  .board th, .board td { padding-right: 14px }
+  .grid th, .grid td { padding-inline: 6px }
+  .grid thead span { font-size: 12.5px }
+  .list th, .list td { padding-right: 12px }
+}
+@media (min-width: 760px) and (max-width: 859px) { .list [data-k=calls] { display: none } }
 
 @media (max-width: 759px) {
   .page { padding: 0 18px }
