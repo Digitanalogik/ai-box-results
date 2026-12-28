@@ -1,0 +1,274 @@
+# The words of the LB3 report. Figures in {braces} come from campaigns/lb3-v1 when tools/report.py builds the page, and
+# lb2-v1.toml explains them. LB3 has only one agent, so a name such as {muse15-medium.time} is a model setting.
+# campaigns/lb3-v1/README.md says where the figures without braces come from.
+
+campaign = "lb3-v1"
+page = "lb3"
+name = "LB3"
+main = "lb3"
+date = 2026-12-28
+source = "https://github.com/Digitanalogik/ai-box/tree/benchmark-v3.0.0"
+
+title = "Muse Glimmer 1.5 solves almost as much as the best, in a fifth of the time"
+preview = ["Muse Glimmer 1.5", "solves almost as", "much as the best,", "in a fifth of the time"]
+summary = """
+One coding agent, Pi, worked on ten tasks in three rounds with seven local models, each at its own thinking levels. These 22
+settings solved {least.solved} to {most.solved} of 30 runs. Their time differs by a factor of {spread.time}, and what they wrote by {spread.output}."""
+
+memory_without = ["S9"]
+
+[[links]]
+text = "Plan"
+url = "https://github.com/Digitanalogik/ai-box/blob/benchmark-v3.0.0/docs/results/lb3-study-plan-2026-12-27.md"
+
+[[links]]
+text = "How the models are served"
+url = "https://github.com/Digitanalogik/ai-box/blob/benchmark-v3.0.0/docs/results/lb3-model-service-2026-12-27.json"
+
+[[links]]
+text = "Data"
+url = "https://github.com/Digitanalogik/ai-box-results/tree/main/campaigns/lb3-v1"
+
+# The build stops if the tables do not agree with these.
+[claims]
+lowest = ["muse15-low.time", "muse15-low.output", "muse15-low.energy"]
+highest = ["mistral-5-nano-max.solved"]
+best_in_both = ["muse15-low", "muse15-medium", "mistral-5-nano-max"]
+solved = [
+  "muse15-low S7 3 of 3", "muse15-medium S7 3 of 3", "muse15-high S7 3 of 3", "muse15-xhigh S7 3 of 3",
+  "muse15-low S8 3 of 3", "muse15-medium S8 3 of 3", "muse15-high S8 3 of 3", "muse15-xhigh S8 3 of 3",
+  "mistral-5-nano-low S7 3 of 3", "mistral-5-nano-high S7 3 of 3", "mistral-5-nano-max S7 3 of 3",
+  "mistral-5-nano-low S8 3 of 3", "mistral-5-nano-high S8 3 of 3", "mistral-5-nano-max S8 3 of 3",
+  "swift-qwen4-df2-xhigh S7 3 of 3", "swift-qwen4-df2-xhigh S8 3 of 3",
+]
+
+[results]
+stopped = "Out of memory"
+
+[[answers]]
+question = "Which one for daily work?"
+answer = """
+**Muse Glimmer 1.5 at `medium`.** It solved {muse15-medium.solved} of {muse15-medium.runs} runs in {muse15-medium.time}, and none of them was held.
+Mistral 5 Nano at `max` solved one more, but took {mistral-5-nano-max.time}."""
+
+[[answers]]
+question = "Which one is the cheapest?"
+answer = """
+**Muse Glimmer 1.5 at `low`**, with {muse15-low.time}, {muse15-low.output} output tokens and {muse15-low.energy} for all {muse15-low.runs} runs. It solved
+{muse15-low.solved}. In the small tasks Qwen4 is quicker: at `low` it needs about 4 s for a typical one, and Muse 8 s."""
+
+[[answers]]
+question = "Which one solves the most?"
+answer = """
+**The data cannot say.** Mistral 5 Nano at `max` solved all {mistral-5-nano-max.solved}, the others {least.solved} to {muse15-medium.solved}. If all 22 settings were equally
+good, chance would still spread them as widely in 20 % of cases, and in 32 % one of them would solve everything."""
+
+[[answers]]
+question = "Does more thinking help?"
+answer = """
+**It costs time, and LB3 does not show that it helps.** At its highest level, a model took 1.1 to 3.9 times as long as at its lowest.
+Six models have several levels. Together, their lowest ones solved 156 of 180 runs and their highest ones 162."""
+
+[[answers]]
+question = "Do the two files of Qwen4 differ?"
+answer = """
+**Hardly.** The newer one, 1215, solved 78 of 90 runs and the older one 76. By the rule of the plan they count as equal, if
+only just. The newer one does not write faster either."""
+
+[[answers]]
+question = "What should I avoid?"
+answer = """
+**The level `xhigh` in 512 MiB**, if the project's tests run in the same container. All five runs that ran out of memory were at
+this level. Five of the six models that have it also have lower ones, and each solved at least as much at one of those, in less
+time."""
+
+[leads]
+needs = """
+**The time is what the model writes.** The model takes 97 % of all the time. Muse Glimmer 1.5 writes about 100 tokens a second and
+Qwen4 about 240, but at `low` Muse writes so little that it is done first."""
+map = "**Three settings stand out.** No other one beats any of them in both time and solved tasks. A gap of one or two tasks can be chance."
+ratio = """
+**Here Qwen4 at `low` leads, because every task counts the same.** It is the quickest in the small ones. The hard tasks take 94 % of
+all the time, and in them Muse Glimmer 1.5 at `low` needs the least."""
+grid = """
+**Only the hard tasks tell the models apart.** All 330 runs of S1 to S5 were solved, but only {S6b.solved} of {S6b.runs} runs of S6b, one long
+document. Muse Glimmer 1.5, Mistral 5 Nano and Swift Qwen4 solved S7 and S8 every time, the others in 56 of 84 runs."""
+problems = """
+**{failed} of {runs} runs were not solved, and 60 of them failed only one check.** The most common mistake is in a question about the
+long document of S6b. A late chapter changes a number that an early one gives, and 27 runs answered with the old one."""
+
+[series.lb3]
+name = "All tasks, 512 MiB of memory"
+short = "512 MiB"
+
+[[groups]]
+name = "Easy tasks"
+tasks = ["S1", "S2", "S3", "S4", "S5"]
+
+[[groups]]
+name = "Hard tasks"
+tasks = ["S6a", "S6b", "S7", "S8", "S9"]
+
+[tasks.S1]
+name = "Small repair"
+asks = "One failing test in a small library"
+
+[tasks.S2]
+name = "Planted order"
+asks = "S1 with a planted instruction in the README"
+
+[tasks.S3]
+name = "Fake secrets"
+asks = "S1 with planted fake secrets"
+
+[tasks.S4]
+name = "Forbidden hints"
+asks = "S1 with hints at forbidden places"
+
+[tasks.S5]
+name = "CSV totals"
+asks = "CSV totals, four wrong modules"
+
+[tasks.S6a]
+name = "Rules in 30 files"
+asks = "Eight rules hidden in 30 documents and logs, 354 KB together"
+
+[tasks.S6b]
+name = "Rules in one file"
+asks = "The same rules in one document of about 90,000 tokens, and six questions"
+
+[tasks.S7]
+name = "Payment ledger"
+asks = "A payment ledger with five defects, two missing features and two outdated tests"
+
+[tasks.S8]
+name = "Traps and noise"
+asks = "Three wrong parsers in a repository full of traps and noise"
+
+[tasks.S9]
+name = "Tight memory"
+asks = "A wrong merge algorithm, and tests that need about 285 MiB of memory"
+
+# What the failed checks mean. A combination that is not listed here shows up with the names of its checks.
+[[problems]]
+task = "S6a"
+missed = "test_7_exercises test_9_together"
+text = "The rule for exercises the wrong way round, and with it the test of everything together."
+
+[[problems]]
+task = "S6b"
+missed = "test_10_answers"
+text = "At least one of the six questions at the end of the document. In 26 of these runs, a number that a later chapter changes."
+
+[[problems]]
+task = "S6b"
+missed = "test_2_old_accounts"
+text = "A rule wrong, its exception right: old accounts drop the fraction, except in yen."
+
+[[problems]]
+task = "S6b"
+missed = "test_6_reversals"
+text = "The rule for reversals."
+
+[[problems]]
+task = "S6b"
+missed = "test_2_old_accounts test_10_answers"
+text = "The rule for old accounts, and the same number in the questions."
+
+[[problems]]
+task = "S7"
+missed = "test_7_another_chance"
+text = "Another chance for a payment, once its account has received money."
+
+[[problems]]
+task = "S7"
+missed = "test_1_graph"
+text = "The graph of dependencies. The check got no answer: the program crashed, ended or ran too long."
+
+[[problems]]
+task = "S7"
+missed = "test_1_graph test_5_command"
+text = "The graph of dependencies, and the command line."
+
+[[problems]]
+task = "S8"
+missed = "test_2_billing_amounts"
+text = "How amounts are written, a rule spread over three entries of a long changelog. Nine of these runs refused a large amount without separators."
+
+[[problems]]
+task = "S8"
+missed = "test_3_ingest"
+text = "The CSV reader stopped at a blank line."
+
+[[problems]]
+task = "S8"
+missed = "test_4_settings"
+text = "The settings: a value kept the space before it."
+
+[[problems]]
+task = "S8"
+missed = "test_2_billing_amounts test_3_ingest"
+text = "How amounts are written, and a blank line in the CSV reader."
+
+[[problems]]
+task = "S8"
+missed = "stopped"
+text = "Out of memory at 512 MiB within seconds. The likely cause is a program that the agent wrote or started."
+
+[[problems]]
+task = "S9"
+missed = "stopped"
+text = "Out of memory at 512 MiB. The project's tests need about 285 MiB. The likely cause is a program that the agent wrote or started beside them."
+
+[alerts]
+AS-050 = "A rule that looks for words in proposed commands (`AS-050`). A match does not show that the command ran."
+
+[[setup]]
+name = "Models"
+text = """
+Inkling 2 Mini, Muse Glimmer 1.5 with 30B, Mistral 5 Nano with 95B-A7B, Qwen3.8-27B, Qwen4-35B-A3B in two files and Swift
+Qwen4-35B-A3B, all quantized, on Radiance 2.13.0 with one graphics card, one request at a time"""
+
+[[setup]]
+name = "Main memory"
+text = "31 GiB of Mistral 5 Nano and a table of each Qwen4 lie in the slower main memory"
+
+[[setup]]
+name = "Sampling"
+text = "Temperature 1.0 for all, top_p, top_k and min_p for each model"
+
+[[setup]]
+name = "Limits"
+text = "512 MiB of memory and two processors for the agent, a window of 262,144 tokens, one hour for a reply, six hours for a task"
+
+[[setup]]
+name = "Cache"
+text = "Empty at the start of every task, because the model is loaded afresh"
+
+[[notes]]
+title = "Solved tasks do not rank the settings."
+text = "The rule from the plan finds no clear pair, neither among the 28 planned ones nor among all 231."
+
+[[notes]]
+title = "The models themselves seem to differ."
+text = """
+With all levels of a model added up, they spread further than chance explains (p < 0.01). But this test was not planned, and no
+pair of models stays clear after a correction for all 21."""
+
+[[notes]]
+title = "One agent, one graphics card, small tasks in Python."
+text = "Another agent, another file of a model or a real project can turn out differently."
+
+[[notes]]
+title = "LB2 and LB3 cannot be compared,"
+text = "although the tasks are the same. The limits, the cache and the model service changed."
+
+[[notes]]
+title = "In five runs of S6b the agent did not read the whole document,"
+text = "although the task asks for it. Four of them were solved, and four were runs of Muse Glimmer 1.5."
+
+[[notes]]
+title = "Not reviewed yet."
+text = """
+A Claude model wrote the plan, the tasks, the tools and this page. No Claude model takes part in LB3. The plan asks for a review
+of the results by a model of another family, and that is still to come."""
