@@ -3,7 +3,7 @@
   python3 -B tools/report.py               # write every page to docs/
   python3 -B tools/report.py --check       # write nothing, exit 1 if a page is out of date
   python3 -B tools/report.py --preview     # also draw the pictures for social media (needs rsvg-convert)
-  python3 -B tools/report.py --new lb3-v1  # start reports/lb3-v1.toml, the words for a new campaign
+  python3 -B tools/report.py --new lb4-v1  # start reports/lb4-v1.toml, the words for a new campaign
 
 A campaign is a folder in campaigns/ with its tables, and a file in reports/ with the words for its page. Tasks, agents,
 models, rounds and all figures come from the tables, so a new campaign needs new words and no new code. The look of the

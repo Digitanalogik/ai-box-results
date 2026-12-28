@@ -11,10 +11,10 @@ license = "https://github.com/Digitanalogik/ai-box-results/blob/main/LICENSE"
 
 intro = """
 [AI Box](https://github.com/Digitanalogik/ai-box) runs coding agents in containers without a network and measures what
-they do. In a series, all of them get the same tasks and the same local models. Each small box is one run."""
+they do. LB1 and LB2 compare agents, LB3 compares local models. Each small box is one run."""
 
 note = """
-**Compare agents within one series, not across two.** Limits, models and tasks changed between them."""
+**Compare within one series, not across two.** Limits, models and tasks changed between them."""
 
 [agents]
 antigravity = "Antigravity"

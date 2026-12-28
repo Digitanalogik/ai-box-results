@@ -1,13 +1,49 @@
 # AI Box benchmark results
 
-How much does the choice of coding agent change the time and work needed to solve the same task on a local model? This repository collects measurements from [AI Box](https://github.com/Digitanalogik/ai-box). LB1 ran from its development history, now kept in [ai-box-dev](https://github.com/Digitanalogik/ai-box-dev). Each campaign identifies its own source revision, workload and model files.
+How much does the choice of coding agent change the time and work needed to solve the same task on a local model? And how much does the choice of the model? This repository collects measurements from [AI Box](https://github.com/Digitanalogik/ai-box). LB1 ran from its development history, now kept in [ai-box-dev](https://github.com/Digitanalogik/ai-box-dev). Each campaign identifies its own source revision, workload and model files.
 
 | Campaign | Date | Workload | Runs | Explore | Download |
 |---|---|---|---:|---|---|
+| [LB3 · v1](campaigns/lb3-v1/README.md) | 2026-12-28 | 1 agent × 22 settings of 7 models × 10 tasks × 3 rounds | 660 | [Explore LB3](https://git.viest.in/lb3/) | [CSV and JSON](campaigns/lb3-v1/) |
 | [LB2 · v1](campaigns/lb2-v1/README.md) | 2026-12-24 | 12 subjects × 10 tasks × 3 rounds on one model, and one task again with more memory | 396 | [Explore LB2](https://git.viest.in/lb2/) | [CSV and JSON](campaigns/lb2-v1/) |
 | [LB1 · v1](campaigns/lb1-v1/README.md) | 2026-12-20 | 8 agents × 2 models × 3 effort levels × 5 scenarios × 3 rounds | 720 | [Explore LB1](https://git.viest.in/lb1/) | [CSV and JSON](campaigns/lb1-v1/) |
 
 [All campaigns](https://git.viest.in/) in the browser.
+
+## LB3 · Seven local models with one agent
+
+**[Open the interactive report](https://git.viest.in/lb3/)** · [Read the plan](https://github.com/Digitanalogik/ai-box/blob/benchmark-v3.0.0/docs/results/lb3-study-plan-2026-12-27.md)
+
+**Muse Glimmer 1.5 solved almost as much as the best, in a fifth of the time.** The agent was always Pi, and the models ran at 22 settings of model and thinking level. They solved 24 to 30 of 30 tasks, and chance alone can explain that spread. It cannot explain the costs: time differs by a factor of 8 and output tokens by 12. **More thinking cost time, and LB3 does not show that it helped.**
+
+| Model | Level | Solved of 30 | Time, minutes | Output tokens | Energy, Wh |
+|---|---|---:|---:|---:|---:|
+| Muse Glimmer 1.5 | `low` | 28 | 15.0 | 65 k | 71 |
+| Qwen4 | `low` | 24 | 20.7 | 238 k | 95 |
+| Qwen4 1215 | `high` | 27 | 21.4 | 248 k | 99 |
+| Qwen4 | `high` | 26 | 23.3 | 285 k | 110 |
+| Muse Glimmer 1.5 | `medium` | 29 | 24.5 | 107 k | 118 |
+| Inkling 2 Mini | `minimal` | 25 | 25.3 | 171 k | 120 |
+| Swift Qwen4 | `xhigh` | 28 | 25.6 | 327 k | 118 |
+| Qwen4 1215 | `low` | 25 | 27.9 | 344 k | 131 |
+| Inkling 2 Mini | `low` | 25 | 30.0 | 201 k | 143 |
+| Muse Glimmer 1.5 | `high` | 29 | 44.1 | 194 k | 214 |
+| Qwen4 | `xhigh` | 26 | 47.1 | 445 k | 175 |
+| Qwen4 1215 | `xhigh` | 26 | 51.6 | 609 k | 235 |
+| Mistral 5 Nano | `low` | 28 | 51.7 | 351 k | 237 |
+| Muse Glimmer 1.5 | `xhigh` | 28 | 57.1 | 250 k | 279 |
+| Inkling 2 Mini | `medium` | 26 | 62.7 | 420 k | 304 |
+| Mistral 5 Nano | `high` | 28 | 66.1 | 430 k | 306 |
+| Qwen3.8 | `medium` | 27 | 71.2 | 337 k | 348 |
+| Inkling 2 Mini | `high` | 28 | 82.6 | 530 k | 400 |
+| Inkling 2 Mini | `xhigh` | 25 | 97.6 | 637 k | 473 |
+| Qwen3.8 | `low` | 26 | 105.8 | 519 k | 518 |
+| Mistral 5 Nano | `max` | 30 | 119.5 | 798 k | 560 |
+| Qwen3.8 | `xhigh` | 27 | 120.4 | 586 k | 593 |
+
+Sums over all 30 tasks, failed ones included. Energy is that of the graphics card. Qwen4 1215 is a newer file of Qwen4. The levels are names that each model gives itself, so they cannot be compared across models.
+
+The results have not been reviewed yet by a model of another family. The author of the plan, the tasks and the report is a Claude model, and no Claude model takes part. [Files, warnings and how to rebuild every table](campaigns/lb3-v1/README.md).
 
 ## LB2 · Twelve subjects on ten tasks
 
@@ -67,7 +103,7 @@ Times cover client start to exit, including model calls and held runs. They excl
 
 ## Work with the results
 
-This part is about LB1. For LB2, see [check and rebuild](campaigns/lb2-v1/README.md#check-and-rebuild).
+This part is about LB1. The other campaigns have their own instructions: [LB2](campaigns/lb2-v1/README.md#check-and-rebuild), [LB3](campaigns/lb3-v1/README.md#check-and-rebuild).
 
 The [methods and field guide](campaigns/lb1-v1/README.md) explains the workload, client versions, units, status labels and limits of the observations. The compressed archive contains the original plan and 720 machine-readable run records. You can derive new metrics from the records or start from the two CSV tables. Join them on `run_id`.
 
@@ -95,8 +131,8 @@ python3 -B tools/report.py --check    # writes nothing, exit 1 if a page is out 
 
 A new campaign needs no new code:
 
-1. Put its tables, `manifest.json` and `SHA256SUMS` into its folder, for example `campaigns/lb3-v1/`.
-2. `python3 -B tools/report.py --new lb3-v1` starts `reports/lb3-v1.toml` with everything that the tables know. Replace every TODO in it. New agents and models get their names in `reports/site.toml`.
+1. Put its tables, `manifest.json` and `SHA256SUMS` into its folder, for example `campaigns/lb4-v1/`.
+2. `python3 -B tools/report.py --new lb4-v1` starts `reports/lb4-v1.toml` with everything that the tables know. Replace every TODO in it. New agents and models get their names in `reports/site.toml`.
 3. `python3 -B tools/report.py --preview` builds the pages and draws the pictures for social media. The pictures need `rsvg-convert`.
 
 A page compares the agents of a campaign. If there is only one agent, it compares the model settings that this agent had, and the first chart shows solved tasks in place of memory.
@@ -104,6 +140,8 @@ A page compares the agents of a campaign. If there is only one agent, it compare
 The words take their figures from the tables: `{pi.time}` becomes 24.6 min. The build stops if a table does not match its checksum, if a planned run is missing, if the words name a winner that the tables do not have, or if a page would replace a file that a published checksum covers. The first edition of the LB1 page is such a file. It stays at [lb1-v1](https://git.viest.in/lb1-v1/), and `tools/reproduce.py` still rebuilds it.
 
 ## Cite the experiment
+
+*AI Box benchmark results, LB3 v1, 28 December 2026*. [Dataset](campaigns/lb3-v1/README.md) · [AI Box source 24068e1](https://github.com/Digitanalogik/ai-box/tree/24068e1818b0ecd1d3a4d6661878413038f1729d) · [Manifest](campaigns/lb3-v1/manifest.json) · [License](LICENSE).
 
 *AI Box benchmark results, LB2 v1, 24 December 2026*. [Dataset](campaigns/lb2-v1/README.md) · [AI Box source 58f3477](https://github.com/Digitanalogik/ai-box/tree/58f3477025dbfaf80fdb15ab584c0aaae3cb78f9) · [Manifest](campaigns/lb2-v1/manifest.json) · [License](LICENSE).
 
