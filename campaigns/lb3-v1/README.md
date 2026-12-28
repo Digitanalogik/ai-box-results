@@ -10,7 +10,7 @@ The coding agent Pi worked on the same ten tasks in three rounds on 28 December 
 
 Every attempt counted at the first try, and none was repeated.
 
-**The results have not been reviewed yet.** A Claude model wrote the plan, the tasks, the tools and the report. No Claude model takes part. The plan asks for a review of the results by a model of another family.
+**Two models worked out the results from these files,** and their figures agree: Claude Opus 5.6 for the report, and Gemini 4 Neon for the [study](https://github.com/Digitanalogik/ai-box/blob/master/docs/results/lb3-study-2026-12-28.md). Claude also wrote the plan, the tasks and the tools. No model of Anthropic or Google takes part.
 
 ## Files
 
@@ -49,7 +49,7 @@ The plan fixed eight expectations before the run. Six of them held.
 
 | Expectation | Result | Held |
 |---|---|---|
-| H1: at its highest level, a model writes at least 1.5 times as much as at its lowest, in five of six models | Five of six. The medians over the tasks are 1.3 to 3.4. | yes |
+| H1: at its highest level, a model writes at least 1.5 times as much as at its lowest, in five of six models | Five of six. The ratios are 1.2 to 3.4. | yes |
 | H2: at most one model solves clearly more at its highest level | None does | yes |
 | H3: the two files of Qwen4 do not clearly differ in solved tasks, and the newer one writes faster | No clear difference, but the newer one is not faster: 234 to 240 tokens a second against 240 to 242 | no |
 | H4: some replies are longer than 64,000 tokens, in fewer than 5 % of the attempts | None. The longest has 50,966. | no |
@@ -64,6 +64,7 @@ Most figures in the report are sums in `clients.csv` or counts in `attempts.csv`
 
 - **Chance** (20 % and 32 %): `tools/bench_chance.py` of AI Box, see [below](#check-and-rebuild).
 - **The two files of Qwen4**: the row `models` in `pairwise.csv`. The interval of their difference is −10.0 to 4.4 points, and the plan calls them equal if it stays within 10.
+- **The ratios of H1**: for each task, the output tokens of its three rounds at the highest level, divided by those at the lowest. Then the median over the ten tasks. With the median of the rounds instead of their sum, the ratios are 1.3 to 3.4, and the same five models pass.
 - **Tokens a second**: `output_tokens` divided by `elapsed_ms` minus `ttft_ms` in `calls.csv`, or `tokens_per_s` in `attempts.csv`. Both give about the same.
 - **The outdated number in S6b and the amounts in S8**: `facts.wrong` in the original JSON.
 - **Documents that were not read whole**: the five attempts of S6b whose `largest_prompt` is below 64,000 tokens. The document alone has about 90,000.

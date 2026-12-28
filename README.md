@@ -20,16 +20,16 @@ How much does the choice of coding agent change the time and work needed to solv
 |---|---|---:|---:|---:|---:|
 | Muse Glimmer 1.5 | `low` | 28 | 15.0 | 65 k | 71 |
 | Qwen4 | `low` | 24 | 20.7 | 238 k | 95 |
-| Qwen4 1215 | `high` | 27 | 21.4 | 248 k | 99 |
+| Qwen4 DF2 1215 | `high` | 27 | 21.4 | 248 k | 99 |
 | Qwen4 | `high` | 26 | 23.3 | 285 k | 110 |
 | Muse Glimmer 1.5 | `medium` | 29 | 24.5 | 107 k | 118 |
 | Inkling 2 Mini | `minimal` | 25 | 25.3 | 171 k | 120 |
-| Swift Qwen4 | `xhigh` | 28 | 25.6 | 327 k | 118 |
-| Qwen4 1215 | `low` | 25 | 27.9 | 344 k | 131 |
+| Swift Qwen4 DF2 | `xhigh` | 28 | 25.6 | 327 k | 118 |
+| Qwen4 DF2 1215 | `low` | 25 | 27.9 | 344 k | 131 |
 | Inkling 2 Mini | `low` | 25 | 30.0 | 201 k | 143 |
 | Muse Glimmer 1.5 | `high` | 29 | 44.1 | 194 k | 214 |
 | Qwen4 | `xhigh` | 26 | 47.1 | 445 k | 175 |
-| Qwen4 1215 | `xhigh` | 26 | 51.6 | 609 k | 235 |
+| Qwen4 DF2 1215 | `xhigh` | 26 | 51.6 | 609 k | 235 |
 | Mistral 5 Nano | `low` | 28 | 51.7 | 351 k | 237 |
 | Muse Glimmer 1.5 | `xhigh` | 28 | 57.1 | 250 k | 279 |
 | Inkling 2 Mini | `medium` | 26 | 62.7 | 420 k | 304 |
@@ -41,9 +41,9 @@ How much does the choice of coding agent change the time and work needed to solv
 | Mistral 5 Nano | `max` | 30 | 119.5 | 798 k | 560 |
 | Qwen3.8 | `xhigh` | 27 | 120.4 | 586 k | 593 |
 
-Sums over all 30 tasks, failed ones included. Energy is that of the graphics card. Qwen4 1215 is a newer file of Qwen4. The levels are names that each model gives itself, so they cannot be compared across models.
+Sums over all 30 tasks, failed ones included. Time is the agent's whole run, without loading the model. Energy is that of the graphics card. Qwen4 DF2 1215 is a newer file of Qwen4. The levels are names that each model gives itself, so they cannot be compared across models.
 
-The results have not been reviewed yet by a model of another family. The author of the plan, the tasks and the report is a Claude model, and no Claude model takes part. [Files, warnings and how to rebuild every table](campaigns/lb3-v1/README.md).
+Two models worked out these results from the same raw files, and their figures agree: Claude Opus 5.6 for the report, and Gemini 4 Neon for the [study](https://github.com/Digitanalogik/ai-box/blob/master/docs/results/lb3-study-2026-12-28.md). Claude also wrote the plan, the tasks and the tools. No model of Anthropic or Google takes part. [Files, warnings and how to rebuild every table](campaigns/lb3-v1/README.md).
 
 ## LB2 · Twelve subjects on ten tasks
 
@@ -66,7 +66,7 @@ The results have not been reviewed yet by a model of another family. The author 
 | Claude Code | 28 | 55.3 | 591 k | 128 | 250 |
 | Qwen Code | 25 | 58.6 | 681 k | 210 | 279 |
 
-Sums over all 30 tasks, failed ones included. Energy is that of the graphics card. Memory leaves out S9, whose tests fill the container on purpose. OpenCode, Mistral Vibe and Cline failed that task in 9 of 9 runs with 512 MiB, and solved it in 9 of 9 with 1,024 MiB.
+Sums over all 30 tasks, failed ones included. Time is the agent's whole run, without loading the model. Energy is that of the graphics card. Memory leaves out S9, whose tests fill the container on purpose. OpenCode, Mistral Vibe and Cline failed that task in 9 of 9 runs with 512 MiB, and solved it in 9 of 9 with 1,024 MiB.
 
 The author of the study is a Claude model, and Claude Code is two of the subjects. [Files, warnings and how to rebuild every table](campaigns/lb2-v1/README.md).
 
