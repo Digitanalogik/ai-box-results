@@ -10,7 +10,7 @@ The coding agent Pi worked on the same ten tasks in three rounds on 28 December 
 
 Every attempt counted at the first try, and none was repeated.
 
-**Two models worked out the results from these files,** and their figures agree: Claude Opus 5.6 for the report, and Gemini 4 Neon for the [study](https://github.com/Digitanalogik/ai-box/blob/master/docs/results/lb3-study-2026-12-28.md). Claude also wrote the plan, the tasks and the tools. No model of Anthropic or Google takes part.
+**Three models worked out the results from these files,** and their figures agree: Claude Opus 5.6 for the report, Gemini 4 Neon for the [study](https://github.com/Digitanalogik/ai-box/blob/master/docs/results/lb3-study-2026-12-28.md) and ChatGPT 6.3 Astra for a [memo in Finnish](https://github.com/Digitanalogik/ai-box/blob/master/docs/fi/LB3-AI-Factory.pdf). Claude also wrote the plan, the tasks and the tools. No model of Anthropic, Google or OpenAI takes part.
 
 ## Files
 

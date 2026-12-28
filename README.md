@@ -43,7 +43,7 @@ How much does the choice of coding agent change the time and work needed to solv
 
 Sums over all 30 tasks, failed ones included. Time is the agent's whole run, without loading the model. Energy is that of the graphics card. Qwen4 DF2 1215 is a newer file of Qwen4. The levels are names that each model gives itself, so they cannot be compared across models.
 
-Two models worked out these results from the same raw files, and their figures agree: Claude Opus 5.6 for the report, and Gemini 4 Neon for the [study](https://github.com/Digitanalogik/ai-box/blob/master/docs/results/lb3-study-2026-12-28.md). Claude also wrote the plan, the tasks and the tools. No model of Anthropic or Google takes part. [Files, warnings and how to rebuild every table](campaigns/lb3-v1/README.md).
+Three models worked out these results from the same raw files, and their figures agree: Claude Opus 5.6 for the report, Gemini 4 Neon for the [study](https://github.com/Digitanalogik/ai-box/blob/master/docs/results/lb3-study-2026-12-28.md) and ChatGPT 6.3 Astra for a [memo in Finnish](https://github.com/Digitanalogik/ai-box/blob/master/docs/fi/LB3-AI-Factory.pdf). Claude also wrote the plan, the tasks and the tools. No model of Anthropic, Google or OpenAI takes part. [Files, warnings and how to rebuild every table](campaigns/lb3-v1/README.md).
 
 ## LB2 · Twelve subjects on ten tasks
 

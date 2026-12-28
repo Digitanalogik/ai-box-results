@@ -272,8 +272,9 @@ title = "In five runs of S6b the agent did not read the whole document,"
 text = "although the task asks for it. Four of them were solved, and four were runs of Muse Glimmer 1.5."
 
 [[notes]]
-title = "Worked out twice, with the same figures."
+title = "Worked out three times, with the same figures."
 text = """
-Claude Opus 5.6 did it for this page and Gemini 4 Neon for the [study](https://github.com/Digitanalogik/ai-box/blob/master/docs/results/lb3-study-2026-12-28.md),
-both from the same raw files. Claude also wrote the plan, the tasks and the tools. No model of Anthropic or Google takes part in
-LB3."""
+Claude Opus 5.6 did it for this page, Gemini 4 Neon for the [study](https://github.com/Digitanalogik/ai-box/blob/master/docs/results/lb3-study-2026-12-28.md)
+and ChatGPT 6.3 Astra for a [memo in Finnish](https://github.com/Digitanalogik/ai-box/blob/master/docs/fi/LB3-AI-Factory.pdf),
+all from the same raw files. Claude also wrote the plan, the tasks and the tools. No model of Anthropic, Google or OpenAI takes
+part in LB3."""
