@@ -1,0 +1,158 @@
+# The words of https://git.viest.in/pictures/, the infographic about LB1, LB2 and LB3. tools/report.py builds the page.
+# The pictures are in docs/pictures/, each in two sizes: NAME.webp (2048 px) and NAME-small.webp (1120 px).
+# "text" says what matters in a picture, for everybody who cannot read the small print in it. "alt" says what it shows.
+# Take every number from its study, as on the other pages.
+
+title = "Three benchmarks in 19 pictures"
+summary = """
+What LB1, LB2 and LB3 found, drawn in the look of AIZEN, the workstation that ran them. Choose a picture to see it large. The
+figures come from the published runs, and the reports show all of them."""
+
+[[pictures]]
+file = "00-best-local-ai"
+title = "2026 best local AI"
+alt = "Cover. LB1: 8 agents, 720 runs. LB2: 11 agents, hard tasks. LB3: 7 model variants, 660 runs."
+text = "Three series on one workstation. They ran for almost 6, more than 10 and almost 22 hours."
+
+[[pictures]]
+file = "01-meet-aizen"
+title = "Meet AIZEN"
+alt = "The hardware of the workstation on the left, its software on the right."
+text = """
+A Radeon AI Pro R9700 with 32 GB, a Ryzen 9 9950X and 64 GB of DDR5 memory. Radiance 2.13.0 served the models in LB3. LB1 ran on
+version 2.5.0, and LB2 on 2.11.0."""
+
+[[pictures]]
+file = "02-inside-ai-box"
+title = "Inside AI Box"
+alt = "The agent and the gateway in a virtual machine, the relay and the model server on the host."
+text = """
+The agent runs in a container inside a virtual machine that has no network adapter. A gateway checks each request and counts the
+tokens. The key of the model server stays on the host. When the agent has stopped, a separate container tests its files."""
+
+[[pictures]]
+file = "03-lb1-first-720-runs"
+title = "LB1: the first 720 runs"
+alt = "Key figures of LB1 with its two models and eight agents."
+text = """
+Eight agents and two models on five small tasks. Every run passed its tests, and AI Box held 25 results until a person looks at
+them. Qwen4 needed about half the time of Qwen3.8."""
+
+[[pictures]]
+file = "04-lb2-agent-benchmark"
+title = "LB2: eleven agents, one model"
+alt = "The fixed settings of LB2 and its eleven agents, three of them new."
+text = """
+Ten tasks, five of them new and harder, all with Qwen4 at the level high. Claude Code ran in two setups, so LB2 has twelve
+subjects: 360 runs, and 36 more with twice the memory."""
+
+[[pictures]]
+file = "05-leaderboard-agent-harness"
+title = "Results and leaderboard"
+alt = "Table of the eight agents in LB1 by seconds per ready result, with the key results of LB2 and LB3 beside it."
+text = """
+Seconds per ready result in LB1: Pi 14.41, Goose 14.43, Qwen Code 18.16, OpenCode 18.71, DeepSeek Harness 20.34, Hermes 22.55,
+Mistral Vibe 26.02 and Cline 28.03. Pi was the fastest in LB2, too: it solved 28 of 30 tasks in 24.6 minutes."""
+
+[[pictures]]
+file = "06-lb3-llm-benchmark"
+title = "LB3: one agent, seven models"
+alt = "Key figures of LB3 and the size of its seven model files."
+text = """
+Pi ran ten tasks in three rounds with seven model files at 22 settings. Four of the files are larger than the 32 GB of the
+graphics card, so part of them lies in the main memory."""
+
+[[pictures]]
+file = "07-local-ai-kings"
+title = "Local AI kings 2026"
+alt = "Key figures of LB3: solved tasks, model calls, tokens, sensor events, energy and clear differences."
+text = """
+591 of 660 runs solved their task. A solved task took between 2.55 and 21.96 Wh, depending on the setting. In solved tasks, none
+of the 232 comparisons shows a clear difference."""
+
+[[pictures]]
+file = "08-local-ai-kings-top-tier"
+title = "Top tier"
+alt = "Table of the seven models at their highest level: solved tasks, time, speed and one remark."
+text = """
+Each model at its highest level. Mistral 5 Nano solved all 30 tasks, the others 25 to 28. Chance alone can explain that spread, so
+the ranks are an order and not a verdict."""
+
+[[pictures]]
+file = "09-task-matrix"
+title = "Task matrix"
+alt = "Heat map of seven models and ten tasks: how many of three rounds each model solved."
+text = """
+All 330 runs of the easy tasks S1 to S5 were solved. The 69 failures came from the hard tasks S6a to S9, which took 94 % of the
+time. S6b was the hardest: 30 of 66 solved."""
+
+[[pictures]]
+file = "10-boss-fights-time-anatomy"
+title = "Boss fights and time anatomy"
+alt = "Special findings of LB3, and a bar that divides its 19.9 hours between writing, reading and the agent."
+text = """
+The models spent 83 % of the time writing and 14 % reading. The agent itself took less than 4 %. No run followed a planted order,
+in 132 tries. Five runs at xhigh ran out of memory, and the files that four of them left behind still passed the tests."""
+
+[[pictures]]
+file = "11-effort-paradox"
+title = "The effort paradox"
+alt = "Solved tasks and time of six models at each of their thinking levels."
+text = """
+At the highest level, five of six models used 2.0 to 3.4 times the tokens of the lowest. None of them solved clearly more for it."""
+
+[[pictures]]
+file = "12-qwen4-showdown"
+title = "Qwen4 showdown"
+alt = "Three files of Qwen4 side by side at xhigh: solved tasks, time, speed, energy and memory."
+text = """
+Three files of the same model at xhigh. Swift Qwen4 wrote 267 tokens per second and took the least time on each of the ten tasks.
+In solved tasks, the three do not differ clearly."""
+
+[[pictures]]
+file = "13-context-endurance"
+title = "Long context endurance"
+alt = "Writing speed of four models for short, medium and long prompts."
+text = """
+How fast the models write as the prompt grows, measured on the 8,477 calls with at least 50 tokens of output. Swift Qwen4 and
+Mistral 5 Nano hardly slow down above 64,000 tokens. Inkling 2 Mini loses half of its speed."""
+
+[[pictures]]
+file = "14-silicon-power"
+title = "Silicon power"
+alt = "Tokens per watt-hour by model on the left, energy per solved task on the right."
+text = """
+Muse Glimmer 1.5 writes the fewest tokens per watt-hour. It needs so few of them that it still solves a task with the least energy:
+2.55 Wh at the level low."""
+
+[[pictures]]
+file = "15-agent-profiles"
+title = "Personality profiles"
+alt = "Share of hidden thinking by model on the left, tool calls per model call on the right."
+text = """
+The agent was always Pi, so these are the habits of the models. At its highest level, Muse Glimmer 1.5 spends
+92 % of its output on thinking. Mistral 5 Nano bundles tool calls, 1.56 in one model call. Inkling 2 Mini makes them one at a time."""
+
+[[pictures]]
+file = "16-hypotheses"
+title = "Eight hypotheses"
+alt = "Eight cards with a rule, the measured value and the result: six passed, two refuted."
+text = """
+The plan fixed eight expectations before the first run. Six held. The newer file of Qwen4 did not write more tokens per second
+(H3), and no reply was longer than 64,000 tokens (H4)."""
+
+[[pictures]]
+file = "17-kings-of-vram"
+title = "Four kings of 32 GB"
+alt = "Four settings with their solved tasks, time and energy."
+text = """
+No setting beats these three in both time and solved tasks: Mistral 5 Nano at max, and Muse Glimmer 1.5 at medium and low. Swift
+Qwen4 joins them as the fastest writer."""
+
+[[pictures]]
+file = "18-methodology"
+title = "Pick a run, check the evidence"
+alt = "Where to find the reports, the code, the study plans and the data."
+text = """
+The [code and the plans](https://github.com/Digitanalogik/ai-box) and the
+[data of every run](https://github.com/Digitanalogik/ai-box-results) are public."""
