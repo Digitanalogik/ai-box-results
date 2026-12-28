@@ -1,6 +1,6 @@
 # LB3 v1 · Seven local models, ten tasks, one coding agent
 
-[Interactive report](https://git.viest.in/lb3/) · [Plan written before the run](https://github.com/Digitanalogik/ai-box/blob/benchmark-v3.0.0/docs/results/lb3-study-plan-2026-12-27.md) · [How the models are served](https://github.com/Digitanalogik/ai-box/blob/benchmark-v3.0.0/docs/results/lb3-model-service-2026-12-27.json) · [Original JSON](evidence.tar.gz) · [Manifest](manifest.json) · [Checksums](SHA256SUMS)
+[Interactive report](https://git.viest.in/lb3/) · [Study with results and post-mortem](https://github.com/Digitanalogik/ai-box/blob/master/docs/results/lb3-study-2026-12-28.md) · [Plan written before the run](https://github.com/Digitanalogik/ai-box/blob/benchmark-v3.0.0/docs/results/lb3-study-plan-2026-12-27.md) · [How the models are served](https://github.com/Digitanalogik/ai-box/blob/benchmark-v3.0.0/docs/results/lb3-model-service-2026-12-27.json) · [Original JSON](evidence.tar.gz) · [Manifest](manifest.json) · [Checksums](SHA256SUMS)
 
 The coding agent Pi worked on the same ten tasks in three rounds on 28 December 2026, with seven local models at their own thinking levels. That makes 22 settings. Every model was loaded afresh before every task and got one request at a time. The series ran from the tag [`benchmark-v3.0.0`](https://github.com/Digitanalogik/ai-box/tree/benchmark-v3.0.0) of AI Box, commit `24068e1818b0ecd1d3a4d6661878413038f1729d`.
 
@@ -14,7 +14,7 @@ Every attempt counted at the first try, and none was repeated.
 
 ## Files
 
-All CSV files use UTF-8, a header, commas and decimal points. `run_id` connects them. The [data guide of LB2](https://github.com/Digitanalogik/ai-box/blob/master/docs/results/lb2/README.md#columns) explains the tasks and all columns except the new ones below.
+All CSV files use UTF-8, a header, commas and decimal points. `run_id` connects them. The [data guide of LB3](https://github.com/Digitanalogik/ai-box/blob/master/docs/results/lb3/README.md#columns) explains the tasks and all columns, and the [data guide of LB2](https://github.com/Digitanalogik/ai-box/blob/master/docs/results/lb2/README.md#columns) has the full column reference.
 
 | File | One row or file for | Count |
 |---|---|---:|

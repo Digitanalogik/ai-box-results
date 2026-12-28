@@ -18,6 +18,10 @@ settings solved {least.solved} to {most.solved} of 30 runs. Their time differs b
 memory_without = ["S9"]
 
 [[links]]
+text = "Full study"
+url = "https://github.com/Digitanalogik/ai-box/blob/master/docs/results/lb3-study-2026-12-28.md"
+
+[[links]]
 text = "Plan"
 url = "https://github.com/Digitanalogik/ai-box/blob/benchmark-v3.0.0/docs/results/lb3-study-plan-2026-12-27.md"
 

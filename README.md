@@ -12,7 +12,7 @@ How much does the choice of coding agent change the time and work needed to solv
 
 ## LB3 · Seven local models with one agent
 
-**[Open the interactive report](https://git.viest.in/lb3/)** · [Read the plan](https://github.com/Digitanalogik/ai-box/blob/benchmark-v3.0.0/docs/results/lb3-study-plan-2026-12-27.md)
+**[Open the interactive report](https://git.viest.in/lb3/)** · [Read the study](https://github.com/Digitanalogik/ai-box/blob/master/docs/results/lb3-study-2026-12-28.md) · [Read the plan](https://github.com/Digitanalogik/ai-box/blob/benchmark-v3.0.0/docs/results/lb3-study-plan-2026-12-27.md)
 
 **Muse Glimmer 1.5 solved almost as much as the best, in a fifth of the time.** The agent was always Pi, and the models ran at 22 settings of model and thinking level. They solved 24 to 30 of 30 tasks, and chance alone can explain that spread. It cannot explain the costs: time differs by a factor of 8 and output tokens by 12. **More thinking cost time, and LB3 does not show that it helped.**
 
