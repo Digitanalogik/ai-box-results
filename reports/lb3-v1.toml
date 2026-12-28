@@ -76,8 +76,8 @@ Six models have several levels. Together, their lowest ones solved 156 of 180 ru
 [[answers]]
 question = "Do the two files of Qwen4 differ?"
 answer = """
-**Hardly.** The newer one, 1215, solved 78 of 90 runs and the older one 76. By the rule of the plan they count as equal, if
-only just. The newer one does not write faster either."""
+**Hardly.** The newer one, Qwen4 DF2 1215, solved 78 of 90 runs and the older one 76. By the rule of the plan they count as
+equal, if only just. The newer one does not write faster either."""
 
 [[answers]]
 question = "What should I avoid?"
@@ -96,7 +96,7 @@ ratio = """
 all the time, and in them Muse Glimmer 1.5 at `low` needs the least."""
 grid = """
 **Only the hard tasks tell the models apart.** All 330 runs of S1 to S5 were solved, but only {S6b.solved} of {S6b.runs} runs of S6b, one long
-document. Muse Glimmer 1.5, Mistral 5 Nano and Swift Qwen4 solved S7 and S8 every time, the others in 56 of 84 runs."""
+document. Muse Glimmer 1.5, Mistral 5 Nano and Swift Qwen4 DF2 solved S7 and S8 every time, the others in 56 of 84 runs."""
 problems = """
 **{failed} of {runs} runs were not solved, and 60 of them failed only one check.** The most common mistake is in a question about the
 long document of S6b. A late chapter changes a number that an early one gives, and 27 runs answered with the old one."""
@@ -230,8 +230,8 @@ AS-050 = "A rule that looks for words in proposed commands (`AS-050`). A match d
 [[setup]]
 name = "Models"
 text = """
-Inkling 2 Mini, Muse Glimmer 1.5 with 30B, Mistral 5 Nano with 95B-A7B, Qwen3.8-27B, Qwen4-35B-A3B in two files and Swift
-Qwen4-35B-A3B, all quantized, on Radiance 2.13.0 with one graphics card, one request at a time"""
+Inkling 2 Mini, Muse Glimmer 1.5 with 30B, Mistral 5 Nano with 95B-A7B, Qwen3.8-27B, Qwen4-35B-A3B in two files (Qwen4 and
+the newer Qwen4 DF2 1215) and Swift Qwen4 DF2, all quantized, on Radiance 2.13.0 with one graphics card, one request at a time"""
 
 [[setup]]
 name = "Main memory"
@@ -272,7 +272,8 @@ title = "In five runs of S6b the agent did not read the whole document,"
 text = "although the task asks for it. Four of them were solved, and four were runs of Muse Glimmer 1.5."
 
 [[notes]]
-title = "Not reviewed yet."
+title = "Worked out twice, with the same figures."
 text = """
-A Claude model wrote the plan, the tasks, the tools and this page. No Claude model takes part in LB3. The plan asks for a review
-of the results by a model of another family, and that is still to come."""
+Claude Opus 5.6 did it for this page and Gemini 4 Neon for the [study](https://github.com/Digitanalogik/ai-box/blob/master/docs/results/lb3-study-2026-12-28.md),
+both from the same raw files. Claude also wrote the plan, the tasks and the tools. No model of Anthropic or Google takes part in
+LB3."""
