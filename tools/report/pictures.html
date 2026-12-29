@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{head}}
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%23102e36'/%3E%3Cpath fill='%2392ddc9' d='M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2z'/%3E%3Cpath fill='%23f3bc74' d='M9 9h5v5H9z'/%3E%3C/svg%3E">
+<style>
+{{style}}
+/* Only this page */
+.cover { display: grid; gap: 28px 56px; align-items: center }
+.cover .summary { margin-bottom: 0 }
+.pictures { display: grid; gap: 52px 40px; padding-top: 16px }
+figure { margin: 0; min-width: 0 }
+a[data-title] { display: block; border-radius: 6px; overflow: hidden }
+a[data-title]:hover, a[data-title]:focus-visible { outline: 2px solid #92ddc9; outline-offset: 3px }
+figure img { display: block; width: 100%; height: auto; background: #0a1520 }
+.pictures h2 { font-size: 22px; line-height: 1.25; margin-top: 16px }
+.pictures p { margin-top: 4px; max-width: 36em; color: #d5e4e3 }
+@media (min-width: 860px) {
+  .cover { grid-template-columns: 5fr 6fr }
+  .pictures { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) }
+}
+#large { width: max-content; max-width: calc(100vw - 24px); padding: 0; background: #0a1520; color: var(--on-hero); overflow: hidden }
+#large .view { overflow: auto; overscroll-behavior: contain }
+#large img { display: block; width: min(calc(100vw - 24px), calc((100dvh - 96px) * 4 / 3)); height: auto; aspect-ratio: 4 / 3 }
+#large .bar2 { display: flex; align-items: center; gap: 10px; padding: 10px 14px; height: 64px }
+#large .bar2 b { flex: 1; min-width: 0; font-weight: 600; line-height: 1.2 }
+#large button { min-height: 44px; background: none; color: inherit; border-color: var(--hero-line) }
+#large button:hover { border-color: var(--on-hero) }
+@media (max-width: 759px) {
+  /* A phone shows the picture larger than the screen, so that its small print can be read by moving it */
+  #large .view { max-height: calc(100dvh - 96px) }
+  #large img { width: 1040px; max-width: none }
+  #large .bar2 { gap: 6px; padding: 10px }
+  #large button { padding: 6px 9px }
+}
+</style>
+</head>
+<body class="start">
+<header class="hero">
+<div class="page">
+<nav aria-label="Pages">
+<a class="home" href="../index.html">{{home}}</a>
+<span class="menu">{{menu}}</span>
+</nav>
+<div class="cover">
+<div>
+<h1>{{title}}</h1>
+<p class="summary">{{summary}}</p>
+</div>
+{{cover}}
+</div>
+</div>
+</header>
+<main class="page pictures">
+{{pictures}}
+</main>
+<footer class="page"><p>{{note}}</p><p>{{author}}</p></footer>
+<dialog id="large" aria-labelledby="name">
+<div class="view" tabindex="0"><img alt="" width="2048" height="1536"></div>
+<div class="bar2"><b id="name"></b><button type="button" data-move="-1">Previous</button><button type="button" data-move="1">Next</button><button type="button" data-move="0">Close</button></div>
+</dialog>
+<script>
+// Without this script, a picture opens as a file
+const large = document.getElementById("large"), view = large.querySelector(".view"), image = large.querySelector("img");
+const all = [...document.querySelectorAll("a[data-title]")];
+let at = 0;
+
+function show(number) {
+  at = (number + all.length) % all.length;
+  const small = all[at].querySelector("img");
+  image.src = all[at].href;
+  image.alt = small.alt;
+  document.getElementById("name").textContent = `${at + 1} of ${all.length}: ${all[at].dataset.title}`;
+  view.scrollTo(0, 0);
+  new Image().src = all[(at + 1) % all.length].href;
+}
+
+all.forEach((link, number) => link.addEventListener("click", event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+  event.preventDefault();
+  show(number);
+  large.showModal();
+}));
+large.addEventListener("click", event => {
+  const move = event.target.dataset.move;
+  if (event.target === large || move === "0") large.close();
+  else if (move) show(at + Number(move));
+});
+large.addEventListener("keydown", event => {
+  if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+    if (view.scrollWidth > view.clientWidth) return;
+    event.preventDefault();
+    show(at + (event.key === "ArrowRight" ? 1 : -1));
+  }
+});
+large.addEventListener("close", () => all[at].focus());
+</script>
+</body>
+</html>

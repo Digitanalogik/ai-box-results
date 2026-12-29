@@ -8,7 +8,7 @@ How much does the choice of coding agent change the time and work needed to solv
 | [LB2 · v1](campaigns/lb2-v1/README.md) | 2026-12-24 | 12 subjects × 10 tasks × 3 rounds on one model, and one task again with more memory | 396 | [Explore LB2](https://git.viest.in/lb2/) | [CSV and JSON](campaigns/lb2-v1/) |
 | [LB1 · v1](campaigns/lb1-v1/README.md) | 2026-12-20 | 8 agents × 2 models × 3 effort levels × 5 scenarios × 3 rounds | 720 | [Explore LB1](https://git.viest.in/lb1/) | [CSV and JSON](campaigns/lb1-v1/) |
 
-[All campaigns](https://git.viest.in/) in the browser.
+[All campaigns](https://git.viest.in/) in the browser, and [the main results in 19 pictures](https://git.viest.in/pictures/). The MIT license does not cover the pictures in `docs/pictures/`: © 2026 Tatu Soininen.
 
 ## LB3 · Seven local models with one agent
 

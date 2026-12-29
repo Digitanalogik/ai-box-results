@@ -7,7 +7,8 @@
 
 A campaign is a folder in campaigns/ with its tables, and a file in reports/ with the words for its page. Tasks, agents,
 models, rounds and all figures come from the tables, so a new campaign needs new words and no new code. The look of the
-pages is in tools/report/. Needs Python 3.11 or newer and nothing else.
+pages is in tools/report/. reports/pictures.toml has the words for the infographic in docs/pictures/. Needs Python 3.11 or
+newer and nothing else.
 """
 from __future__ import annotations
 
@@ -565,8 +566,31 @@ def start(reports, site):
     return fill(
         "index.html", home=esc(site["title"]), headline=esc(site["headline"]), intro=rich(site["intro"]), cards=cards,
         head=head(site, f"{site['title']}: {site['headline']}", plain(site["intro"]), site["address"]), style=style(),
-        links=links([dict(text="Results repository", url=site["repository"]), dict(text="AI Box source", url=site["source"])]),
+        links=links([dict(text="In pictures", url="pictures/index.html"), dict(text="Results repository", url=site["repository"]),
+                     dict(text="AI Box source", url=site["source"])]),
         note=rich(site["note"]), author=links([dict(text=site["author"], url=site["author_link"])]))
+
+
+def pictures(words, site, everyone):
+    """The page of the infographic. Its pictures are made elsewhere and lie in docs/pictures/."""
+    figures = []
+    for number, entry in enumerate(words["pictures"]):
+        for name in (f"{entry['file']}.webp", f"{entry['file']}-small.webp"):
+            if not (ROOT / "docs" / "pictures" / name).exists():
+                raise Problem(f"docs/pictures/{name} is missing")
+        small, large, later = f"{entry['file']}-small.webp", f"{entry['file']}.webp", ' loading="lazy"' if number > 2 else ""
+        image = (f'<img src="{esc(small)}" srcset="{esc(small)} 1120w, {esc(large)} 2048w" width="1120" height="840" '
+                 f'sizes="(min-width: 1276px) 600px, (min-width: 860px) 48vw, 94vw" alt="{esc(entry["alt"])}"{later}>')
+        link = f'<a href="{esc(large)}" data-title="{esc(entry["title"])}">{image}</a>'
+        caption = tag("figcaption", tag("h2", esc(entry["title"])) + tag("p", rich(entry["text"])))
+        figures.append(tag("figure", link + (caption if number else "")))
+    address = f"{site['address']}pictures/"
+    return fill(
+        "pictures.html", home=esc(site["title"]), title=rich(words["title"]), summary=rich(words["summary"]), style=style(),
+        head=head(site, plain(words["title"]), plain(words["summary"]), address, picture=address + "preview.jpg"),
+        menu="".join(tag("a", esc(other["name"]), href=f"../{other['page']}/index.html") for other in everyone),
+        cover=figures[0], pictures="\n".join(figures[1:]), note=rich(site["note"]),
+        author=links([dict(text=site["author"], url=site["author_link"])]))
 
 
 # --- Pictures ---
@@ -664,12 +688,12 @@ def main(argv=None):
     site = tomllib.loads((ROOT / "reports" / "site.toml").read_text(encoding="utf-8"))
     if args.new:
         return new(args.new, site)
-    everyone = []
+    infographic, everyone = tomllib.loads((ROOT / "reports" / "pictures.toml").read_text(encoding="utf-8")), []
     for path in sorted((ROOT / "reports").glob("*.toml")):
         text = path.read_text(encoding="utf-8")
         if "TODO" in text:
             raise Problem(f"reports/{path.name} still has a TODO in it")
-        if path.name != "site.toml":
+        if path.name not in ("site.toml", "pictures.toml"):
             everyone.append(tomllib.loads(text))
     everyone.sort(key=lambda words: words["date"], reverse=True)
 
@@ -686,7 +710,8 @@ def main(argv=None):
             draw(preview(report(words, site, everyone), site), target)
             print(f"drew   {target.relative_to(ROOT)}")
     reports, old = [report(words, site, everyone) for words in everyone], 0
-    for name, text in [*((f"{r.words['page']}/index.html", r.page) for r in reports), ("index.html", start(reports, site))]:
+    for name, text in [*((f"{r.words['page']}/index.html", r.page) for r in reports), ("index.html", start(reports, site)),
+                       ("pictures/index.html", pictures(infographic, site, everyone))]:
         path = ROOT / "docs" / name
         same = path.exists() and path.read_text(encoding="utf-8") == text
         old += not same
